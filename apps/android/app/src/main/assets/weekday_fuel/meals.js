@@ -117,21 +117,20 @@
       ],
     },
     {
-      id: "buffalomac", name: "Buffalo chicken mac & cheese", slots: ["main"], cuisine: "American", mins: 8, prep: "quick", batch: ["chicken"], remake: "YES-style buffalo chicken mac",
+      id: "carbonara", name: "Chicken fettuccine carbonara", slots: ["main"], cuisine: "Italian", mins: 6, prep: "quick", batch: ["chicken"],
       core: "150g cooked chicken breast (Sunday batch)",
       t: {
-        L: { cost: 6.9, what: "Small serve of fettuccine, 2 cheese slices" },
-        S: { cost: 7.68, what: "Fettuccine, 3 cheese slices" },
-        X: { cost: 8.4, what: "Big serve of fettuccine, 4 cheese slices" },
+        L: { cost: 5.06, what: "Small serve of fettuccine" },
+        S: { cost: 5.54, what: "Fettuccine" },
+        X: { cost: 6.01, what: "Big serve of fettuccine" },
       },
       extras: ["Salt for the pasta water"],
       steps: [
         "Boil the kettle, pour it into a saucepan with a pinch of salt and bring it back to the boil on high. Microwave the broccoli, covered, for 3 min.",
-        "Tear a portion of Sunday chicken into bite-size pieces and toss it with most of the Frank's, the garlic paste and the paprika.",
-        "Cook the fettuccine for 2 min, then drain it and return it to the pot on low with the evaporated milk. Warm for 30 sec.",
-        "Tear in the cheese slices and stir for 1 min until smooth and glossy. Fold through the chicken and broccoli for 1 min until hot, then finish with the rest of the Frank's.",
+        "Cook the fettuccine for 2 min, then drain it.",
+        "Warm the carbonara sauce with the torn Sunday chicken until hot, then toss it through the fettuccine and broccoli.",
       ],
-      note: "Evaporated milk and processed cheese slices make a smooth sauce that won't split or go stringy, even reheated. The rest of the can goes in the schnitzel mash within a few days.",
+      note: "A jar of carbonara replaces the cheese sauce: pour it in and heat. Nothing to melt. One 490g jar is four pours, and this dinner is on the plan three times a week.",
     },
     {
       id: "schnitzel", name: "Chicken schnitzel, mash & peas", slots: ["main"], cuisine: "Pub classic", mins: 6, prep: "cook", remake: "YES-style chicken schnitzel",

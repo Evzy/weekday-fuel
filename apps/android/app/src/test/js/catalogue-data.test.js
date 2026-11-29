@@ -110,7 +110,7 @@ test("every Woolworths stockcode is unique across main products and packs", () =
 });
 
 test("the Fewest items meals price at both stores", () => {
-  const rows = cat.shopList({ toasty: 2, tenderwrap: 2, burritobowl: 2, buffalomac: 2 }, 5);
+  const rows = cat.shopList({ toasty: 2, tenderwrap: 2, burritobowl: 2, carbonara: 2 }, 5);
   for (const store of ["coles", "woolies"]) assert.ok(cat.storeTotals(rows, store, {}).total > 0, store);
   for (const meal of MEALS) for (const store of ["coles", "woolies"]) assert.ok(cat.mealCost(meal, store) > 0, meal + " " + store);
 });
@@ -257,11 +257,9 @@ test("approved swap ids and store links match the spec", () => {
   });
 });
 
-const EXTRA_IDS = ["spray", "butter", "lightmayo", "kewpie", "paprika", "olive", "fishsauce", "vegoil", "tomsauce", "sesameseed", "sourdough", "avocado"];
+const EXTRA_IDS = ["spray", "butter", "lightmayo", "kewpie", "olive", "fishsauce", "vegoil", "tomsauce", "sesameseed", "sourdough", "avocado"];
 
 test("estimated extra prices are marked unconfirmed on store products", () => {
-  assert.equal(cat.item("paprika").coles.unconfirmed, true);
-  assert.equal(cat.item("paprika").woolies.unconfirmed, true);
   assert.equal(cat.item("sesameseed").coles.unconfirmed, true);
   assert.equal(cat.item("sesameseed").woolies.unconfirmed, undefined);
   assert.equal(cat.item("crumbfillet").woolies.unconfirmed, undefined);
@@ -276,8 +274,7 @@ test("former extras are catalogue items used by meals", () => {
   assert.equal(cat.AMOUNTS.eggmuffin.spray.L, 1);
   assert.equal(cat.AMOUNTS.toasty.butter.S, 5);
   assert.equal(cat.AMOUNTS.tenderwrap.lightmayo.X, 15);
-  assert.equal(cat.AMOUNTS.buffalomac.paprika, 1);
-  assert.equal(cat.AMOUNTS.buffalomac.garlic, 5);
+  assert.equal(cat.AMOUNTS.carbonara.carbonara, 122);
   assert.equal(cat.AMOUNTS.redcurry.fishsauce, 5);
   const rows = cat.shopList({}, 0, [{ day: "2026-10-28", meal: "eggmuffin", t: "S" }]);
   assert.ok(rows.some((r) => r.id === "spray"), "spray on shop list");
@@ -305,18 +302,52 @@ test("RETIRED keys are not current product ids and every entry has a name and ur
   }
 });
 
-test("buffalomac uses cheese slices, not shredded cheese", () => {
-  const a = cat.AMOUNTS.buffalomac;
-  assert.deepEqual(a.cheeseslice, { L: 2, S: 3, X: 4 });
-  assert.equal(a.cheese, undefined);
-  assert.equal(a.tasty, undefined);
-  assert.ok(!cat.item("tasty"));
-  const it = cat.item("cheeseslice");
-  assert.equal(it.unit, "slices");
-  assert.equal(it.unitSize, 18);
-  assert.equal(it.woolies.stockcode, 791364);
-  assert.ok(cat.RETIRED.woolies["729026"]);
-  assert.ok(cat.RETIRED.coles["8145335"]);
+test("carbonara is a new meal, and the mac's cheese sauce products are retired", () => {
+  assert.equal(cat.AMOUNTS.buffalomac, undefined);
+  const a = cat.AMOUNTS.carbonara;
+  assert.deepEqual(a, {
+    breast: 200,
+    freshpasta: { L: 50, S: 80, X: 110 },
+    carbonara: 122,
+    fzbroc: 100,
+  });
+  assert.equal(cat.item("cheeseslice"), undefined);
+  assert.equal(cat.item("franks"), undefined);
+  assert.equal(cat.item("paprika"), undefined);
+  assert.ok(cat.RETIRED.woolies["791364"]);
+  assert.ok(cat.RETIRED.coles["1708600"]);
+  assert.ok(cat.RETIRED.woolies["759137"]);
+  assert.ok(cat.RETIRED.coles["1957139"]);
+  assert.ok(cat.RETIRED.woolies["6019596"]);
+  assert.ok(cat.RETIRED.coles["1058083"]);
+  const sauce = cat.item("carbonara");
+  assert.equal(sauce.unit, "g");
+  assert.equal(sauce.same, false);
+  assert.equal(sauce.woolies.stockcode, 6038784);
+  assert.equal(sauce.woolies.price, 3.3);
+  assert.equal(sauce.woolies.size, 490);
+  assert.equal(cat.colesId(sauce.coles), "1825331");
+  assert.equal(sauce.coles.price, 4.6);
+  assert.equal(sauce.coles.size, 540);
+  const { MEALS } = require("../../main/assets/weekday_fuel/meals.js");
+  assert.equal(MEALS.some((m) => m.id === "buffalomac"), false);
+  const meal = MEALS.find((m) => m.id === "carbonara");
+  assert.equal(meal.name, "Chicken fettuccine carbonara");
+  assert.equal(meal.cuisine, "Italian");
+  assert.equal(meal.mins, 6);
+  assert.equal(meal.remake, undefined);
+  assert.equal(meal.t.L.cost, 5.06);
+  assert.equal(meal.t.S.cost, 5.54);
+  assert.equal(meal.t.X.cost, 6.01);
+  assert.equal(meal.t.L.what, "Small serve of fettuccine");
+  assert.equal(meal.t.S.what, "Fettuccine");
+  assert.equal(meal.t.X.what, "Big serve of fettuccine");
+  const s = MC.portion("carbonara", "S", "woolies");
+  assert.equal(s.k, 593);
+  assert.equal(s.p, 60.1);
+  const x = MC.portion("carbonara", "X", "woolies");
+  assert.equal(x.k, 695);
+  assert.equal(x.p, 64.2);
 });
 
 test("schnitzels: Oven Baked 2-pack first, the 190g deli schnitzel when it's out", () => {

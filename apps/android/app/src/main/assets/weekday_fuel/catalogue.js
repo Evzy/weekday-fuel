@@ -14,6 +14,9 @@
       "3329137": { name: "Coles Durum Wheat Pasta Macaroni 500g", url: "https://www.coles.com.au/product/coles-durum-wheat-pasta-macaroni-500g-3329137" },
       "4324875": { name: "Coles Australian Panko Crumb 220g", url: "https://www.coles.com.au/product/coles-australian-panko-crumb-220g-4324875" },
       "8145335": { name: "Coles Cheese Shredded Tasty 700g", url: "https://www.coles.com.au/product/coles-cheese-shredded-tasty-700g-8145335" },
+      "1708600": { name: "Coles Simply Sandwich Slices 24 Pack 500g", url: "https://www.coles.com.au/product/coles-simply-sandwich-slices-24-pack-500g-1708600" },
+      "1957139": { name: "Frank's Redhot Original Sauce 148mL", url: "https://www.coles.com.au/product/frank's-redhot-original-sauce-148ml-1957139" },
+      "1058083": { name: "Masterfoods H&s Paprika Ground Jar 33g", url: "https://www.coles.com.au/product/masterfoods-hands-paprika-ground-jar-33g-1058083" },
     },
     woolies: {
       "6078660": { name: "Woolworths RSPCA Approved Chicken Thigh Fillets 550g", url: "https://www.woolworths.com.au/shop/productdetails/6078660/woolworths-rspca-approved-chicken-thigh-fillets" },
@@ -24,6 +27,9 @@
       "44025": { name: "San Remo Macaroni Pasta No 38 500g", url: "https://www.woolworths.com.au/shop/productdetails/44025/san-remo-macaroni-pasta-no-38" },
       "83295": { name: "Woolworths Panko Bread Crumbs 220g", url: "https://www.woolworths.com.au/shop/productdetails/83295/woolworths-panko-bread-crumbs" },
       "729026": { name: "Woolworths Tasty Shredded Cheese 500g", url: "https://www.woolworths.com.au/shop/productdetails/729026/woolworths-tasty-shredded-cheese" },
+      "791364": { name: "Kraft Singles Original 432g", url: "https://www.woolworths.com.au/shop/productdetails/791364/kraft-singles-original-original" },
+      "759137": { name: "Frank's RedHot Original Cayenne Pepper Hot Sauce 148mL", url: "https://www.woolworths.com.au/shop/productdetails/759137/frank-s-redhot-original-cayenne-pepper-hot-sauce" },
+      "6019596": { name: "MasterFoods Paprika Ground 33g", url: "https://www.woolworths.com.au/shop/productdetails/6019596/masterfoods-paprika-ground" },
     },
   };
 
@@ -129,11 +135,6 @@
         name: "Woolworths Light Tasty Shredded Cheese 500g", url: "https://www.woolworths.com.au/shop/productdetails/729008/woolworths-light-tasty-shredded-cheese", stockcode: 729008, size: 500, price: 8.3, checked: "2026-10-15",
         packs: [{ name: "Woolworths Light Tasty Cheese Shredded 250g", url: "https://www.woolworths.com.au/shop/productdetails/728984/woolworths-light-tasty-cheese-shredded", stockcode: 728984, size: 250, price: 5, checked: "2026-10-20" }],
       },
-    },
-    {
-      id: "cheeseslice", sec: 1, keeps: 28, name: "Cheese slices", short: "Slices", unit: "slices", unitSize: 18, note: "Individually wrapped processed slices. They melt smoothly into a sauce and don't go stringy", same: false,
-      coles: { name: "Coles Simply Sandwich Slices 24 Pack 500g", url: "https://www.coles.com.au/product/coles-simply-sandwich-slices-24-pack-500g-1708600", size: 24, price: 4.25, checked: "2026-11-23", unconfirmed: true },
-      woolies: { name: "Kraft Singles Original 432g", url: "https://www.woolworths.com.au/shop/productdetails/791364/kraft-singles-original-original", stockcode: 791364, size: 24, price: 9.6, checked: "2026-11-23" },
     },
     {
       id: "wraps", sec: 1, keeps: 14, name: "Mission Carb Balance wraps", short: "Wrap", unit: "wraps", unitSize: 48, note: "Coles lists the 6 pack (8566038) but as unavailable with no price. Woolworths special (usually $6.60). Freeze half", same: false,
@@ -294,9 +295,9 @@
       woolies: { name: "Lee Kum Kee Panda Brand Oyster Sauce 255g", url: "https://www.woolworths.com.au/shop/productdetails/65404/lee-kum-kee-panda-brand-oyster-sauce", stockcode: 65404, size: 255, price: 3.65, checked: "2026-10-15" },
     },
     {
-      id: "franks", sec: 2, name: "Frank's RedHot", unit: "mL", note: "", same: true,
-      coles: { name: "Frank's Redhot Original Sauce 148mL", url: "https://www.coles.com.au/product/frank's-redhot-original-sauce-148ml-1957139", size: 148, price: 4.1, checked: "2026-10-15" },
-      woolies: { name: "Frank's RedHot Original Cayenne Pepper Hot Sauce 148mL", url: "https://www.woolworths.com.au/shop/productdetails/759137/frank-s-redhot-original-cayenne-pepper-hot-sauce", stockcode: 759137, size: 148, price: 4.1, checked: "2026-10-15" },
+      id: "carbonara", sec: 2, name: "Carbonara sauce", short: "Carbonara", unit: "g", note: "Woolworths jar is 490g. Coles doesn't stock that jar; its Leggo's carbonara is 540g. One pour is 122g either way", same: false,
+      coles: { name: "Leggos Carbonara Pasta Sauce Jar 540g", url: "https://www.coles.com.au/product/leggos-carbonara-pasta-sauce-jar-540g-1825331", size: 540, price: 4.6, checked: "2026-11-29" },
+      woolies: { name: "Leggo's Creamy Carbonara Pasta Sauce 490g", url: "https://www.woolworths.com.au/shop/productdetails/6038784/leggo-s-creamy-carbonara-pasta-sauce", stockcode: 6038784, size: 490, price: 3.3, checked: "2026-11-29" },
     },
     {
       id: "salsa", sec: 2, name: "Mild salsa", unit: "g", note: "Woolworths special (usually $6.50)", same: true,
@@ -364,11 +365,6 @@
       woolies: { name: "Kewpie Japanese Mayonnaise 300g", url: "https://www.woolworths.com.au/shop/productdetails/250311/kewpie-japanese-mayonnaise", stockcode: 250311, size: 300, price: 6.5, checked: "2026-10-27" },
     },
     {
-      id: "paprika", sec: 2, name: "Ground paprika", unit: "g", note: "Spice jars are NIP-exempt; macros use AFCD until a label is found. Coles $2.90 and Woolworths $3.50 are estimates (not in labels-c notes)", same: true,
-      coles: { name: "Masterfoods H&s Paprika Ground Jar 33g", url: "https://www.coles.com.au/product/masterfoods-hands-paprika-ground-jar-33g-1058083", size: 33, price: 2.9, checked: "2026-10-27", unconfirmed: true },
-      woolies: { name: "MasterFoods Paprika Ground 33g", url: "https://www.woolworths.com.au/shop/productdetails/6019596/masterfoods-paprika-ground", stockcode: 6019596, size: 33, price: 3.5, checked: "2026-10-27", unconfirmed: true },
-    },
-    {
       id: "olive", sec: 2, name: "Extra virgin olive oil", unit: "mL", note: "", same: false,
       coles: { name: "Coles Extra Virgin Olive Oil 500mL", url: "https://www.coles.com.au/product/coles-extra-virgin-olive-oil-500ml-5449504", size: 500, price: 9, checked: "2026-10-27" },
       woolies: { name: "Woolworths Spanish Extra Virgin Olive Oil 500mL", url: "https://www.woolworths.com.au/shop/productdetails/698956/woolworths-spanish-extra-virgin-olive-oil", stockcode: 698956, size: 500, price: 9, checked: "2026-10-27" },
@@ -412,7 +408,7 @@
     tenderwrap: { breast: 200, wraps: { L: 1, S: 2, X: 2 }, cheese: { L: 20, S: 30, X: 50 }, salsa: 30, spinach: 20, cucumber: 80, toms: 50, lightmayo: { L: 0, S: 0, X: 15 } },
     burritobowl: { rice: { L: 1 / 3, S: 0.5, X: 0.75 }, breast: 200, corn: 80, capsicum: 110, salsa: 30, taco: 4, yog: 50, cheese: { L: 0, S: 30, X: 30 }, avocado: { L: 0, S: 0, X: 70 } },
     teriyaki: { breast: 200, teriyaki_sauce: 50, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzasian: 150, sesameseed: { L: 0, S: 3, X: 3 }, kewpie: { L: 0, S: 0, X: 15 } },
-    buffalomac: { breast: 200, freshpasta: { L: 50, S: 80, X: 110 }, evap: 80, cheeseslice: { L: 2, S: 3, X: 4 }, franks: 50, fzbroc: 100, paprika: 1, garlic: 5 },
+    carbonara: { breast: 200, freshpasta: { L: 50, S: 80, X: 110 }, carbonara: 122, fzbroc: 100 },
     schnitzel: { crumbfillet: 1, potato: { L: 50, S: 300, X: 400 }, evap: 30, fzpeas: 100, gravy: { L: 0, S: 10, X: 10 }, spray: { L: 1, S: 1, X: 1 }, butter: { L: 0, S: 0, X: 10 } },
     koreanbeef: { mince: 200, soy: 40, honey: { L: 14, S: 21, X: 21 }, sesame: 5, garlic: 5, ginger: 5, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, eggs: { L: 0, S: 1, X: 1 }, fzbroc: 150, spray: { L: 0, S: 1, X: 1 } },
     bolognese: { mince: 200, passata: 280, fzmix: 100, garlic: 5, freshpasta: { L: 50, S: 80, X: 110 }, parm: { L: 0, S: 10, X: 20 }, olive: { L: 0, S: 0, X: 5 } },

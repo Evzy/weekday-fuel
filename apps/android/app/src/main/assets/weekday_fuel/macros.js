@@ -1297,30 +1297,30 @@
       "confirm": "Some values may be printed as '<1g' on the pack — check before trusting 1.0g."
     }
   },
-  "franks": {
-    "coles": {
-      "k": 23.2,
-      "p": 1,
-      "c": 4,
-      "f": 1,
-      "per": "100mL",
-      "src": "label",
-      "product": "Frank's Redhot Original Sauce 148mL",
-      "id": "1957139",
-      "checked": "2026-10-27",
-      "note": "Panel also prints 23 Cal/100 mL. Protein, fat, sat 'LESS THAN 1 g'. Values printed '<1' stored as 1g (upper bound) Values printed '<1' stored as 1g (upper bound)"
-    },
+  "carbonara": {
     "woolies": {
-      "k": 23.2,
-      "p": 1,
-      "c": 4,
-      "f": 1,
-      "per": "100mL",
+      "k": 71,
+      "p": 1.4,
+      "c": 6.1,
+      "f": 4.5,
+      "per": "100g",
       "src": "label",
-      "product": "Frank's RedHot Original Cayenne Pepper Hot Sauce 148mL",
-      "id": "759137",
-      "checked": "2026-10-27",
-      "note": "Protein, fat, sat printed '< 1.0g'. API price 2026-10-27: $3.65 (catalogue $4.10). Values printed '<1' stored as 1g (upper bound) Values printed '<1' stored as 1g (upper bound)"
+      "product": "Leggo's Creamy Carbonara Pasta Sauce 490g",
+      "id": "6038784",
+      "checked": "2026-11-29",
+      "note": "Woolworths product page (structured NIP). 297 kJ per 100g, so 71.0 kcal. Sodium 348mg. Label serve 122g (4 in a 490g jar): 87 kcal, 1.7g P, 7.4g C, 5.5g F. as sold"
+    },
+    "coles": {
+      "k": 71.7,
+      "p": 1.4,
+      "c": 6.7,
+      "f": 4.3,
+      "per": "100g",
+      "src": "label",
+      "product": "Leggos Carbonara Pasta Sauce Jar 540g",
+      "id": "1825331",
+      "checked": "2026-11-29",
+      "note": "Coles page data, per 100g column: 300 kJ, sodium 355mg. The page says 4 servings per 540g jar (135g) while its servingSize field says 100g; the per 100g column is the one stored. Not the same jar as Woolworths. as sold"
     }
   },
   "salsa": {
@@ -1760,35 +1760,6 @@
       "note": "Coles live page/data route blocked by Incapsula when fetched (2026-10-27). Panel reproduced by Shop & Dispatch (a reseller of this exact Coles SKU), which omits carbohydrate. Grocerize corroborates 188 Cal per 30 g serve (= 2617 kJ/100 g). Carbohydrate MISSING: do not fill; read the pack. Protein 26.2 vs 18.0 g at Woolworths."
     }
   },
-  "cheeseslice": {
-    "woolies": {
-      "k": 272.5,
-      "p": 19.1,
-      "c": 3.5,
-      "f": 20.8,
-      "per": "100g",
-      "src": "label",
-      "product": "Kraft Singles Original 432g",
-      "id": "791364",
-      "checked": "2026-11-23",
-      "note": "Woolworths product page (text NIP). 1140 kJ per 100g. Per 18g slice: 205 kJ, 3.4g P, 3.7g F, sodium 234mg. as sold"
-    },
-    "coles": {
-      "k": 293,
-      "p": 18.9,
-      "c": 3.9,
-      "f": 22.6,
-      "per": "100g",
-      "src": "label",
-      "unitG": 20.8,
-      "product": "Coles Simply Sandwich Slices 24 Pack 500g",
-      "id": "1708600",
-      "checked": "2026-11-23",
-      "note": "1226 kJ per 100g; serving 20.8g (one slice), sodium 1190mg. Two versions of this label circulate (the other: 289 kcal, 18.2g P, 22.5g F, 4.1g C); confirm on pack.",
-      "photo": "Which label is on the pack: 293 or 289 kcal per 100g?",
-      "confirm": "Two label versions exist; check the pack."
-    }
-  },
   "sourdough": {
     "woolies": {
       "k": 243.8,
@@ -1868,44 +1839,6 @@
       "id": "7717331",
       "checked": "2026-10-27",
       "note": "$4.20."
-    }
-  },
-  "paprika": {
-    "any": {
-      "k": 313.3,
-      "p": 14.1,
-      "c": 19.1,
-      "f": 12.9,
-      "per": "100g",
-      "src": "fsanz",
-      "fib": 34.9,
-      "food": "F006316",
-      "name": "Paprika, dry powder",
-      "note": "Only valid if Evan accepts AFCD for a packaged spice with no panel (spec limits fsanz to unpackaged produce). At 1 g per portion it is 13 kJ (3 kcal). AFCD 'Energy with dietary fibre, equated'; carbs = available carbohydrate with sugar alcohols; sat = total saturated fatty acids, equated (g)."
-    },
-    "woolies": {
-      "k": 313.3,
-      "p": 14.1,
-      "c": 19.1,
-      "f": 12.9,
-      "per": "100g",
-      "src": "fsanz",
-      "fib": 34.9,
-      "food": "F006316",
-      "name": "Paprika, dry powder",
-      "note": "Only valid if Evan accepts AFCD for a packaged spice with no panel (spec limits fsanz to unpackaged produce). At 1 g per portion it is 13 kJ (3 kcal). AFCD 'Energy with dietary fibre, equated'; carbs = available carbohydrate with sugar alcohols; sat = total saturated fatty acids, equated (g)."
-    },
-    "coles": {
-      "k": 313.3,
-      "p": 14.1,
-      "c": 19.1,
-      "f": 12.9,
-      "per": "100g",
-      "src": "fsanz",
-      "fib": 34.9,
-      "food": "F006316",
-      "name": "Paprika, dry powder",
-      "note": "Only valid if Evan accepts AFCD for a packaged spice with no panel (spec limits fsanz to unpackaged produce). At 1 g per portion it is 13 kJ (3 kcal). AFCD 'Energy with dietary fibre, equated'; carbs = available carbohydrate with sugar alcohols; sat = total saturated fatty acids, equated (g)."
     }
   },
   "avocado": {

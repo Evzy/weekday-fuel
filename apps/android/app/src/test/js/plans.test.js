@@ -26,10 +26,10 @@ test("every plan day has breakfast, lunch and dinner with valid meals", () => {
 
 test("fewest items is the approved 5-day menu", () => {
   assert.deepEqual(fewest.days, [
-    { breakfast: "toasty", lunch: "tenderwrap", dinner: "buffalomac" },
-    { breakfast: "toasty", lunch: "burritobowl", dinner: "buffalomac" },
+    { breakfast: "toasty", lunch: "tenderwrap", dinner: "carbonara" },
+    { breakfast: "toasty", lunch: "burritobowl", dinner: "carbonara" },
     { breakfast: "toasty", lunch: "tenderwrap", dinner: "burritobowl" },
-    { breakfast: "toasty", lunch: "burritobowl", dinner: "buffalomac" },
+    { breakfast: "toasty", lunch: "burritobowl", dinner: "carbonara" },
     { breakfast: "toasty", lunch: "tenderwrap", dinner: "burritobowl" },
   ]);
   assert.equal(P.byId("nope"), null);
@@ -69,7 +69,7 @@ test("fill adds the plan to empty days in slot order", () => {
   assert.deepEqual(r.changes["2026-10-19"].meals, [
     { id: "toasty", slot: "breakfast", t: "S" },
     { id: "tenderwrap", slot: "lunch", t: "S" },
-    { id: "buffalomac", slot: "dinner", t: "S" },
+    { id: "carbonara", slot: "dinner", t: "S" },
   ]);
   assert.deepEqual(r.changes["2026-10-19"].added, ["breakfast", "lunch", "dinner"]);
 });
@@ -85,7 +85,7 @@ test("fill keeps existing and bought slots and leaves snacks alone", () => {
     bought,
     { id: "tenderwrap", slot: "lunch", t: "S" },
     snack,
-    { id: "buffalomac", slot: "dinner", t: "S" },
+    { id: "carbonara", slot: "dinner", t: "S" },
   ]);
   assert.strictEqual(c.meals[0], bought);
   assert.ok(c.meals.includes(snack));
@@ -135,7 +135,7 @@ test("fill sorts unknown slots last with stable order", () => {
 });
 
 test("mealCounts and summary", () => {
-  assert.deepEqual(P.mealCounts(fewest), { toasty: 5, tenderwrap: 3, buffalomac: 3, burritobowl: 4 });
+  assert.deepEqual(P.mealCounts(fewest), { toasty: 5, tenderwrap: 3, carbonara: 3, burritobowl: 4 });
   let seen = null;
   const s = P.summary(fewest, (counts) => {
     seen = counts;

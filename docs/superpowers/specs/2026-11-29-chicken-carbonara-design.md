@@ -10,15 +10,15 @@ The buffalo chicken mac & cheese (`buffalomac`) still isn't working in the kitch
 
 Replace the cheese sauce with one pour of Leggo's Creamy Carbonara. No egg and no Chobani: the chicken and pasta already cover the protein, and both additions add a step that can go wrong.
 
-Keep the meal id `buffalomac`, so the three dinners already on the week plan stay attached to it. Rename the meal. It is no longer a ready-meal remake.
+Replace the buffalo chicken mac with a new meal, id `carbonara`. The mac (`buffalomac`) is discontinued: it leaves the meal list, the amounts, and the Fewest-items week. Days already saved with `buffalomac` stay in the data and show as a blank until Evan swaps them. No id rewrite.
 
 ## Sauce
 
 New catalogue item `carbonara`:
 
-- `sec: 2`, `name: "Carbonara sauce"`, `short: "Carbonara"`, `unit: "g"`, `same: false` until Coles is confirmed.
+- `sec: 2`, `name: "Carbonara sauce"`, `short: "Carbonara"`, `unit: "g"`, `same: false`.
 - Woolworths, checked live 2026-11-29, in stock: Leggo's Creamy Carbonara Pasta Sauce 490g, stockcode 6038784, `https://www.woolworths.com.au/shop/productdetails/6038784/leggo-s-creamy-carbonara-pasta-sauce`, size 490, price 3.30.
-- Coles: the implementer looks up Leggo's Creamy Carbonara Pasta Sauce 490g and uses the exact `coles.com.au/product/...-<id>` URL and the live price. If Coles stocks that same jar, set `same: true` and reuse the Woolworths panel. If it doesn't, use the closest creamy carbonara jar, give it its own panel from that label, and say which jar in the item note. Do not guess an id.
+- Coles does not stock that 490 g jar. Use Leggos Carbonara Pasta Sauce Jar 540g, id 1825331, `https://www.coles.com.au/product/leggos-carbonara-pasta-sauce-jar-540g-1825331`, price 4.60, checked 2026-11-29, with its own panel: 300 kJ per 100 g, P 1.4, C 6.7, F 4.3.
 
 `MACROS.carbonara` woolies, per 100g, `src: "label"`, checked 2026-11-29:
 
@@ -26,12 +26,13 @@ New catalogue item `carbonara`:
 - P 1.4, C 6.1, F 4.5. Fibre not listed. Sodium 348 mg.
 - Serving on the label is 122 g (4 per 490 g jar): about 87 kcal, 1.7 g P, 7.4 g C, 5.5 g F.
 
-## Meal (`buffalomac`)
+## Meal (`carbonara`)
 
-- `name: "Chicken fettuccine carbonara"`, `cuisine: "Italian"`, `mins: 6`, `prep: "quick"`, `batch: ["chicken"]`.
-- `core` stays "150g cooked chicken breast (Sunday batch)".
-- Remove `remake`. It leaves the Remakes filter.
-- `AMOUNTS.buffalomac`: `breast: 200`, `freshpasta: { L: 50, S: 80, X: 110 }`, `carbonara: 122`, `fzbroc: 100`. Drop `evap`, `cheeseslice`, `franks`, `paprika` and `garlic` from this meal. Evaporated milk stays in the catalogue for the schnitzel. Garlic stays for the other meals.
+- New meal. `id: "carbonara"`, `name: "Chicken fettuccine carbonara"`, `cuisine: "Italian"`, `mins: 6`, `prep: "quick"`, `batch: ["chicken"]`.
+- `core` is "150g cooked chicken breast (Sunday batch)".
+- No `remake`.
+- `AMOUNTS.carbonara`: `breast: 200`, `freshpasta: { L: 50, S: 80, X: 110 }`, `carbonara: 122`, `fzbroc: 100`. Delete `AMOUNTS.buffalomac`. Evaporated milk stays in the catalogue for the schnitzel. Garlic stays for the other meals.
+- The Fewest-items week dinners that were `buffalomac` become `carbonara`.
 - Portion `what`: L "Small serve of fettuccine", S "Fettuccine", X "Big serve of fettuccine".
 - `extras`: `["Salt for the pasta water"]`.
 - Steps, with no gram or mL amounts:
@@ -53,15 +54,13 @@ Light and Standard sit inside the lunch/dinner bands. Loaded is under the 750 kc
 
 ## Removals
 
-`cheeseslice` and `franks` are used only by this meal. Delete both from `ITEMS` and `MACROS`. Add their ids to `RETIRED` so past orders still show the name: Woolworths 791364 and 759137, Coles 1708600 and 1957139.
-
-Paprika is also used only here. Leave the catalogue item (a spice jar already in the cupboard). It drops off the shop because no meal buys it. This change leaves that one product unused.
+`cheeseslice`, `franks` and `paprika` are used only by the mac. Delete all three from `ITEMS` and `MACROS`. Add their ids to `RETIRED` so past orders still show the name: Woolworths 791364, 759137 and 6019596, Coles 1708600, 1957139 and 1058083. Paprika cannot stay unused: every shop item has to be used by a meal.
 
 `unitG` on a macro panel stays. Drop the test assertions that read `PANELS.cheeseslice`. The synthetic `unitG` test in that file already covers the behaviour, and the deli schnitzel's `unitG: 190` is unchanged.
 
 ## Saved data
 
-The meal id does not change, so planned days, backups and the week template keep pointing at it and show the new name. Kitchen stock recorded for `cheeseslice` or `franks` becomes an unknown item. The app already ignores items no longer in the catalogue. No migration.
+The meal id `buffalomac` is gone. Planned days, backups and the week template that still say `buffalomac` no longer match a meal. The app keeps those rows and shows them as a blank. No migration. Applying Fewest items again puts `carbonara` on the three dinners. Kitchen stock recorded for `cheeseslice`, `franks` or `paprika` becomes an unknown item. The app already ignores items no longer in the catalogue.
 
 ## Rules note
 
@@ -75,4 +74,4 @@ In `.cursor/rules/meals.mdc`, the ready-meal remake example that names the buffa
 
 ## Out of scope
 
-An egg stirred in off the heat, or a spoon of Chobani. A fresh bacon carbonara from the fridge. Changing the week plan. A version bump. That waits for a release task.
+An egg stirred in off the heat, or a spoon of Chobani. A fresh bacon carbonara from the fridge. A version bump. That waits for a release task.

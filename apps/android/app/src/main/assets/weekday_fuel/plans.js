@@ -17,10 +17,10 @@
       name: "Fewest items",
       blurb: "4 meals that share their ingredients, so the shopping list is as short as it gets.",
       days: [
-        { breakfast: "toasty", lunch: "tenderwrap", dinner: "buffalomac" },
-        { breakfast: "toasty", lunch: "burritobowl", dinner: "buffalomac" },
+        { breakfast: "toasty", lunch: "tenderwrap", dinner: "carbonara" },
+        { breakfast: "toasty", lunch: "burritobowl", dinner: "carbonara" },
         { breakfast: "toasty", lunch: "tenderwrap", dinner: "burritobowl" },
-        { breakfast: "toasty", lunch: "burritobowl", dinner: "buffalomac" },
+        { breakfast: "toasty", lunch: "burritobowl", dinner: "carbonara" },
         { breakfast: "toasty", lunch: "tenderwrap", dinner: "burritobowl" },
       ],
     },
