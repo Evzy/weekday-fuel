@@ -408,15 +408,15 @@
     eggmuffin: { eggs: 3, ham: 50, muffin: { L: 1, S: 2, X: 2 }, cheese: { L: 0, S: 20, X: 40 }, spinach: 20, spray: { L: 1, S: 1, X: 1 }, tomsauce: { L: 15, S: 15, X: 15 }, butter: { L: 0, S: 0, X: 5 } },
     yogbowl: { yog: 250, fzberry: 100, honey: 7, muesli: { L: 0, S: 40, X: 60 }, pb: { L: 0, S: 0, X: 16 } },
     brekwrap: { eggs: 3, ham: 50, wraps: { L: 1, S: 1, X: 2 }, cheese: { L: 0, S: 20, X: 30 }, salsa: 30, spinach: 20, spray: { L: 1, S: 1, X: 1 } },
-    tenderwrap: { breast: 200, wraps: { L: 1, S: 2, X: 2 }, cheese: { L: 20, S: 30, X: 50 }, salsa: 30, spinach: 20, cucumber: 80, toms: 50, lightmayo: { L: 0, S: 0, X: 15 }, paprika: 1 },
-    burritobowl: { rice: { L: 1 / 3, S: 0.5, X: 0.75 }, breast: 200, corn: 80, capsicum: 110, salsa: 30, taco: 4, yog: 50, cheese: { L: 0, S: 30, X: 30 }, avocado: { L: 0, S: 0, X: 70 }, paprika: 1 },
-    teriyaki: { breast: 200, teriyaki_sauce: 50, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzasian: 150, sesameseed: { L: 0, S: 3, X: 3 }, kewpie: { L: 0, S: 0, X: 15 }, paprika: 1 },
-    carbonara: { breast: 200, freshpasta: { L: 50, S: 80, X: 110 }, carbonara: 122, fzbroc: 100, paprika: 1 },
+    tenderwrap: { breast: 200, wraps: { L: 1, S: 2, X: 2 }, cheese: { L: 20, S: 30, X: 50 }, salsa: 30, spinach: 20, cucumber: 80, toms: 50, lightmayo: { L: 0, S: 0, X: 15 } },
+    burritobowl: { rice: { L: 1 / 3, S: 0.5, X: 0.75 }, breast: 200, corn: 80, capsicum: 110, salsa: 30, taco: 4, yog: 50, cheese: { L: 0, S: 30, X: 30 }, avocado: { L: 0, S: 0, X: 70 } },
+    teriyaki: { breast: 200, teriyaki_sauce: 50, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzasian: 150, sesameseed: { L: 0, S: 3, X: 3 }, kewpie: { L: 0, S: 0, X: 15 } },
+    carbonara: { breast: 200, freshpasta: { L: 50, S: 80, X: 110 }, carbonara: 122, fzbroc: 100 },
     schnitzel: { crumbfillet: 1, potato: { L: 50, S: 300, X: 400 }, evap: 30, fzpeas: 100, gravy: { L: 0, S: 10, X: 10 }, spray: { L: 1, S: 1, X: 1 }, butter: { L: 0, S: 0, X: 10 } },
     koreanbeef: { mince: 200, soy: 40, honey: { L: 14, S: 21, X: 21 }, sesame: 5, garlic: 5, ginger: 5, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, eggs: { L: 0, S: 1, X: 1 }, fzbroc: 150, spray: { L: 0, S: 1, X: 1 } },
     bolognese: { mince: 200, passata: 280, fzmix: 100, garlic: 5, freshpasta: { L: 50, S: 80, X: 110 }, parm: { L: 0, S: 10, X: 20 }, olive: { L: 0, S: 0, X: 5 } },
-    redcurry: { breast: 200, curry: 15, coco: { L: 70, S: 70, X: 100 }, fzasian: 150, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fishsauce: 5, paprika: 1 },
-    friedrice: { breast: 160, eggs: 2, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzpeas: 60, corn: { L: 0, S: 60, X: 60 }, soy: 40, oyster: 20, sesame: { L: 0, S: 5, X: 5 }, spray: { L: 1, S: 1, X: 0 }, vegoil: { L: 0, S: 0, X: 10 }, paprika: 1 },
+    redcurry: { breast: 200, curry: 15, coco: { L: 70, S: 70, X: 100 }, fzasian: 150, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fishsauce: 5 },
+    friedrice: { breast: 160, eggs: 2, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzpeas: 60, corn: { L: 0, S: 60, X: 60 }, soy: 40, oyster: 20, sesame: { L: 0, S: 5, X: 5 }, spray: { L: 1, S: 1, X: 0 }, vegoil: { L: 0, S: 0, X: 10 } },
     snackplate: { eggs: { L: 2, S: 2, X: 3 }, cucumber: 80, toms: 50, cheese: { L: 0, S: 20, X: 20 } },
   };
 
@@ -958,6 +958,45 @@
     if (!(row.have > 0)) return out;
     return out + " · have " + fmt(row.have, row.unit);
   }
+
+  /* A batch's uses is one amount per serve of every meal that cooks that batch.
+     Copy it onto those meals' amounts when the meal doesn't already list the item,
+     so the shop, the kitchen and the macros count it with everything else.
+     An amount already on the meal wins, which keeps the bolognese tub ingredients from being added twice. */
+  function foldPrepUses(amounts, mealsApi) {
+    if (!mealsApi || !Array.isArray(mealsApi.MEALS) || !Array.isArray(mealsApi.BATCHES)) return;
+    var byBatch = {};
+    mealsApi.BATCHES.forEach(function (b) {
+      if (b && b.id) byBatch[b.id] = b;
+    });
+    mealsApi.MEALS.forEach(function (m) {
+      var row = amounts[m.id];
+      if (!row || !Array.isArray(m.batch)) return;
+      m.batch.forEach(function (bid) {
+        var uses = byBatch[bid] && byBatch[bid].uses;
+        if (!uses || typeof uses !== "object") return;
+        Object.keys(uses).forEach(function (id) {
+          if (id === "__proto__" || Object.prototype.hasOwnProperty.call(row, id)) return;
+          var v = uses[id];
+          if (typeof v === "number") {
+            if (v > 0) row[id] = v;
+            return;
+          }
+          if (v && typeof v === "object") row[id] = v;
+        });
+      });
+    });
+  }
+
+  function loadedMeals() {
+    if (root && root.WeekdayFuelMeals) return root.WeekdayFuelMeals;
+    if (typeof require === "function") {
+      try { return require("./meals.js"); } catch (e) { return null; }
+    }
+    return null;
+  }
+
+  foldPrepUses(AMOUNTS, loadedMeals());
 
   var api = create(ITEMS, AMOUNTS);
   api.shopNeedLabel = shopNeedLabel;

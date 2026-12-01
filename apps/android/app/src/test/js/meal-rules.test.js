@@ -108,6 +108,15 @@ test("batches are complete, and meals only use real batches made from an item th
     assert.ok(cat.item(b.item), b.id + " item");
     assert.ok(b.ratio > 0 && b.ratio <= 1, b.id + " ratio");
     assert.ok(Array.isArray(b.steps) && b.steps.length >= 2 && b.steps.every(str), b.id + " steps");
+    if (b.uses != null) {
+      assert.equal(typeof b.uses, "object", b.id + " uses");
+      for (const [id, v] of Object.entries(b.uses)) {
+        assert.ok(cat.item(id), b.id + " uses unknown item " + id);
+        assert.ok((b.with || []).includes(id), b.id + " uses " + id + " without listing it in with");
+        if (typeof v === "number") assert.ok(v > 0, b.id + " uses " + id);
+        else assert.ok(v && TIERS.every((t) => typeof v[t] === "number" && v[t] >= 0) && TIERS.some((t) => v[t] > 0), b.id + " uses " + id);
+      }
+    }
   }
   for (const m of MEALS) {
     if (!("batch" in m)) continue;
@@ -115,6 +124,13 @@ test("batches are complete, and meals only use real batches made from an item th
     for (const id of m.batch) {
       assert.ok(BATCH[id], m.id + " unknown batch " + id);
       assert.ok(cat.AMOUNTS[m.id] && cat.AMOUNTS[m.id][BATCH[id].item] != null, m.id + " batch item not bought");
+      const b = BATCH[id];
+      for (const item of b.with || []) {
+        assert.ok(cat.AMOUNTS[m.id][item] != null, m.id + " prep " + item + " is not in the shop");
+      }
+      for (const item of Object.keys(b.uses || {})) {
+        assert.equal(cat.amountFor(m.id, item, "S") > 0 || cat.amountFor(m.id, item, "L") > 0 || cat.amountFor(m.id, item, "X") > 0, true, m.id + " prep " + item);
+      }
     }
   }
 });

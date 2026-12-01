@@ -237,6 +237,7 @@
   var BATCHES = [
     {
       id: "chicken", name: "Sunday chicken", item: "breast", ratio: 0.75, as: "Sunday chicken, cooked", with: ["paprika"],
+      uses: { paprika: 1 },
       makes: "200g raw breast per 150g tub; cook all the breast you bought (one tray takes up to about 1.5kg)",
       keeps: "3–4 days in the fridge. Freeze the Thursday and Friday portions after cooking and thaw them overnight",
       steps: [

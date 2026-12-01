@@ -82,6 +82,7 @@ Evan, 30, Melbourne, 183 cm, ~83.5 kg. Push/pull/legs 5 days a week at lunch, pl
 
 - The meal object (portions, prep, batch, extras, steps, note) in `apps/android/app/src/main/assets/weekday_fuel/meals.js` `MEALS`; batch recipes in `BATCHES`.
 - Shopping amounts in `catalogue.js` `AMOUNTS[meal]`, keyed by item id; new products as `ITEMS`.
+- Prep that belongs to a batch, not one meal, goes on the batch as `uses: { itemId: amount per serve }` and in `with` so the recipe treats it as part of the batch. Catalogue copies each `uses` amount onto every meal that uses that batch, unless the meal already lists the item, so the shop and the kitchen count it like any other ingredient.
 - Meal ids never change (saved days, picks and orders use them).
 
 ## Workflow

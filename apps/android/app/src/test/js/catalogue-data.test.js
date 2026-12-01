@@ -1,6 +1,8 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const cat = require("../../main/assets/weekday_fuel/catalogue.js");
+const I = require("../../main/assets/weekday_fuel/inventory.js");
+const { BATCHES } = require("../../main/assets/weekday_fuel/meals.js");
 const { PANELS } = require("../../main/assets/weekday_fuel/macros.js");
 const calc = require("../../main/assets/weekday_fuel/meal-calc.js");
 const MC = calc.create({ panels: PANELS, amounts: cat.AMOUNTS, item: (id) => cat.item(id) });
@@ -352,6 +354,46 @@ test("carbonara is a new meal, and the mac's cheese sauce products are retired",
   const x = MC.portion("carbonara", "X", "woolies");
   assert.equal(x.k, 699);
   assert.equal(x.p, 64.3);
+});
+
+test("batch prep ingredients are shopped and counted against kitchen stock", () => {
+  const chicken = BATCHES.find((b) => b.id === "chicken");
+  assert.deepEqual(chicken.uses, { paprika: 1 });
+  assert.equal(cat.amountFor("toasty", "paprika", "S"), 0);
+  assert.equal(cat.amountFor("bolognese", "passata", "S"), 280);
+  const day = [{ meal: "carbonara", day: "2026-10-22", t: "S" }];
+  const row = cat.shopList({}, {}, day).find((r) => r.id === "paprika");
+  assert.ok(row);
+  assert.equal(row.need, 1);
+  assert.equal(cat.shopList({}, {}, day, { paprika: 5 }).find((r) => r.id === "paprika"), undefined);
+  const covered = cat.coveredList({}, {}, day, { paprika: 5 }).find((r) => r.id === "paprika");
+  assert.equal(covered.need, 1);
+  assert.equal(covered.have, 1);
+  assert.equal(covered.covered, true);
+  const start = new Date(2026, 9, 10, 8, 0, 0).toISOString();
+  const now = new Date(2026, 9, 20, 12, 0, 0);
+  const none = () => [];
+  const bought = I.addEvents(null, [{ k: "buy", item: "paprika", amount: 5, order: "o1" }], start);
+  const ate = new Date(2026, 9, 15, 13, 0, 0).toISOString();
+  const left = I.stock(
+    bought,
+    { "2026-10-15": { meals: [{ id: "carbonara", name: "C", serves: 1, t: "S", ate }] } },
+    cat,
+    now,
+    none,
+  );
+  assert.equal(left.paprika.amount, 4);
+  assert.equal(
+    I.reserved(
+      bought,
+      { "2026-10-22": { meals: [{ id: "carbonara", name: "C", t: "S", shop: false }] } },
+      cat,
+      "2026-10-20",
+      ["2026-10-23"],
+      none,
+    ).paprika,
+    1,
+  );
 });
 
 test("schnitzels: Oven Baked 2-pack first, the 190g deli schnitzel when it's out", () => {
