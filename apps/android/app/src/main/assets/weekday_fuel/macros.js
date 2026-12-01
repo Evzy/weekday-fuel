@@ -1841,6 +1841,44 @@
       "note": "$4.20."
     }
   },
+  "paprika": {
+    "any": {
+      "k": 313.3,
+      "p": 14.1,
+      "c": 19.1,
+      "f": 12.9,
+      "per": "100g",
+      "src": "fsanz",
+      "fib": 34.9,
+      "food": "F006316",
+      "name": "Paprika, dry powder",
+      "note": "Only valid if Evan accepts AFCD for a packaged spice with no panel (spec limits fsanz to unpackaged produce). At 1 g per portion it is 13 kJ (3 kcal). AFCD 'Energy with dietary fibre, equated'; carbs = available carbohydrate with sugar alcohols; sat = total saturated fatty acids, equated (g)."
+    },
+    "woolies": {
+      "k": 313.3,
+      "p": 14.1,
+      "c": 19.1,
+      "f": 12.9,
+      "per": "100g",
+      "src": "fsanz",
+      "fib": 34.9,
+      "food": "F006316",
+      "name": "Paprika, dry powder",
+      "note": "Only valid if Evan accepts AFCD for a packaged spice with no panel (spec limits fsanz to unpackaged produce). At 1 g per portion it is 13 kJ (3 kcal). AFCD 'Energy with dietary fibre, equated'; carbs = available carbohydrate with sugar alcohols; sat = total saturated fatty acids, equated (g)."
+    },
+    "coles": {
+      "k": 313.3,
+      "p": 14.1,
+      "c": 19.1,
+      "f": 12.9,
+      "per": "100g",
+      "src": "fsanz",
+      "fib": 34.9,
+      "food": "F006316",
+      "name": "Paprika, dry powder",
+      "note": "Only valid if Evan accepts AFCD for a packaged spice with no panel (spec limits fsanz to unpackaged produce). At 1 g per portion it is 13 kJ (3 kcal). AFCD 'Energy with dietary fibre, equated'; carbs = available carbohydrate with sugar alcohols; sat = total saturated fatty acids, equated (g)."
+    }
+  },
   "avocado": {
     "any": {
       "k": 156.1,

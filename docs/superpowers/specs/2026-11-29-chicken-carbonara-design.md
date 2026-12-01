@@ -54,13 +54,15 @@ Light and Standard sit inside the lunch/dinner bands. Loaded is under the 750 kc
 
 ## Removals
 
-`cheeseslice`, `franks` and `paprika` are used only by the mac. Delete all three from `ITEMS` and `MACROS`. Add their ids to `RETIRED` so past orders still show the name: Woolworths 791364, 759137 and 6019596, Coles 1708600, 1957139 and 1058083. Paprika cannot stay unused: every shop item has to be used by a meal.
+`cheeseslice` and `franks` are used only by the mac. Delete both from `ITEMS` and `MACROS`. Add their ids to `RETIRED` so past orders still show the name: Woolworths 791364 and 759137, Coles 1708600 and 1957139.
+
+Paprika stays. The Sunday chicken step seasons the tray with it, so every meal that uses that batch buys 1 g. The chicken batch lists it in `with`.
 
 `unitG` on a macro panel stays. Drop the test assertions that read `PANELS.cheeseslice`. The synthetic `unitG` test in that file already covers the behaviour, and the deli schnitzel's `unitG: 190` is unchanged.
 
 ## Saved data
 
-The meal id `buffalomac` is gone. Planned days, backups and the week template that still say `buffalomac` no longer match a meal. The app keeps those rows and shows them as a blank. No migration. Applying Fewest items again puts `carbonara` on the three dinners. Kitchen stock recorded for `cheeseslice`, `franks` or `paprika` becomes an unknown item. The app already ignores items no longer in the catalogue.
+The meal id `buffalomac` is gone. Planned days, backups and the week template that still say `buffalomac` no longer match a meal. The app keeps those rows and shows them as a blank. No migration. Applying Fewest items again puts `carbonara` on the three dinners. Kitchen stock recorded for `cheeseslice` or `franks` becomes an unknown item. The app already ignores items no longer in the catalogue.
 
 ## Rules note
 

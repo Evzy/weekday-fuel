@@ -120,9 +120,9 @@
       id: "carbonara", name: "Chicken fettuccine carbonara", slots: ["main"], cuisine: "Italian", mins: 6, prep: "quick", batch: ["chicken"],
       core: "150g cooked chicken breast (Sunday batch)",
       t: {
-        L: { cost: 5.06, what: "Small serve of fettuccine" },
-        S: { cost: 5.54, what: "Fettuccine" },
-        X: { cost: 6.01, what: "Big serve of fettuccine" },
+        L: { cost: 5.16, what: "Small serve of fettuccine" },
+        S: { cost: 5.64, what: "Fettuccine" },
+        X: { cost: 6.11, what: "Big serve of fettuccine" },
       },
       extras: ["Salt for the pasta water"],
       steps: [
@@ -236,7 +236,7 @@
   /* Cooked early in the week and reused. item = the catalogue item it's made from; ratio = cooked weight per raw weight. */
   var BATCHES = [
     {
-      id: "chicken", name: "Sunday chicken", item: "breast", ratio: 0.75, as: "Sunday chicken, cooked",
+      id: "chicken", name: "Sunday chicken", item: "breast", ratio: 0.75, as: "Sunday chicken, cooked", with: ["paprika"],
       makes: "200g raw breast per 150g tub; cook all the breast you bought (one tray takes up to about 1.5kg)",
       keeps: "3–4 days in the fridge. Freeze the Thursday and Friday portions after cooking and thaw them overnight",
       steps: [

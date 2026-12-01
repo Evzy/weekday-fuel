@@ -16,7 +16,6 @@
       "8145335": { name: "Coles Cheese Shredded Tasty 700g", url: "https://www.coles.com.au/product/coles-cheese-shredded-tasty-700g-8145335" },
       "1708600": { name: "Coles Simply Sandwich Slices 24 Pack 500g", url: "https://www.coles.com.au/product/coles-simply-sandwich-slices-24-pack-500g-1708600" },
       "1957139": { name: "Frank's Redhot Original Sauce 148mL", url: "https://www.coles.com.au/product/frank's-redhot-original-sauce-148ml-1957139" },
-      "1058083": { name: "Masterfoods H&s Paprika Ground Jar 33g", url: "https://www.coles.com.au/product/masterfoods-hands-paprika-ground-jar-33g-1058083" },
     },
     woolies: {
       "6078660": { name: "Woolworths RSPCA Approved Chicken Thigh Fillets 550g", url: "https://www.woolworths.com.au/shop/productdetails/6078660/woolworths-rspca-approved-chicken-thigh-fillets" },
@@ -29,7 +28,6 @@
       "729026": { name: "Woolworths Tasty Shredded Cheese 500g", url: "https://www.woolworths.com.au/shop/productdetails/729026/woolworths-tasty-shredded-cheese" },
       "791364": { name: "Kraft Singles Original 432g", url: "https://www.woolworths.com.au/shop/productdetails/791364/kraft-singles-original-original" },
       "759137": { name: "Frank's RedHot Original Cayenne Pepper Hot Sauce 148mL", url: "https://www.woolworths.com.au/shop/productdetails/759137/frank-s-redhot-original-cayenne-pepper-hot-sauce" },
-      "6019596": { name: "MasterFoods Paprika Ground 33g", url: "https://www.woolworths.com.au/shop/productdetails/6019596/masterfoods-paprika-ground" },
     },
   };
 
@@ -365,6 +363,11 @@
       woolies: { name: "Kewpie Japanese Mayonnaise 300g", url: "https://www.woolworths.com.au/shop/productdetails/250311/kewpie-japanese-mayonnaise", stockcode: 250311, size: 300, price: 6.5, checked: "2026-10-27" },
     },
     {
+      id: "paprika", sec: 2, name: "Ground paprika", unit: "g", note: "Spice jars are NIP-exempt; macros use AFCD until a label is found. Coles $2.90 and Woolworths $3.50 are estimates (not in labels-c notes)", same: true,
+      coles: { name: "Masterfoods H&s Paprika Ground Jar 33g", url: "https://www.coles.com.au/product/masterfoods-hands-paprika-ground-jar-33g-1058083", size: 33, price: 2.9, checked: "2026-10-27", unconfirmed: true },
+      woolies: { name: "MasterFoods Paprika Ground 33g", url: "https://www.woolworths.com.au/shop/productdetails/6019596/masterfoods-paprika-ground", stockcode: 6019596, size: 33, price: 3.5, checked: "2026-10-27", unconfirmed: true },
+    },
+    {
       id: "olive", sec: 2, name: "Extra virgin olive oil", unit: "mL", note: "", same: false,
       coles: { name: "Coles Extra Virgin Olive Oil 500mL", url: "https://www.coles.com.au/product/coles-extra-virgin-olive-oil-500ml-5449504", size: 500, price: 9, checked: "2026-10-27" },
       woolies: { name: "Woolworths Spanish Extra Virgin Olive Oil 500mL", url: "https://www.woolworths.com.au/shop/productdetails/698956/woolworths-spanish-extra-virgin-olive-oil", stockcode: 698956, size: 500, price: 9, checked: "2026-10-27" },
@@ -405,15 +408,15 @@
     eggmuffin: { eggs: 3, ham: 50, muffin: { L: 1, S: 2, X: 2 }, cheese: { L: 0, S: 20, X: 40 }, spinach: 20, spray: { L: 1, S: 1, X: 1 }, tomsauce: { L: 15, S: 15, X: 15 }, butter: { L: 0, S: 0, X: 5 } },
     yogbowl: { yog: 250, fzberry: 100, honey: 7, muesli: { L: 0, S: 40, X: 60 }, pb: { L: 0, S: 0, X: 16 } },
     brekwrap: { eggs: 3, ham: 50, wraps: { L: 1, S: 1, X: 2 }, cheese: { L: 0, S: 20, X: 30 }, salsa: 30, spinach: 20, spray: { L: 1, S: 1, X: 1 } },
-    tenderwrap: { breast: 200, wraps: { L: 1, S: 2, X: 2 }, cheese: { L: 20, S: 30, X: 50 }, salsa: 30, spinach: 20, cucumber: 80, toms: 50, lightmayo: { L: 0, S: 0, X: 15 } },
-    burritobowl: { rice: { L: 1 / 3, S: 0.5, X: 0.75 }, breast: 200, corn: 80, capsicum: 110, salsa: 30, taco: 4, yog: 50, cheese: { L: 0, S: 30, X: 30 }, avocado: { L: 0, S: 0, X: 70 } },
-    teriyaki: { breast: 200, teriyaki_sauce: 50, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzasian: 150, sesameseed: { L: 0, S: 3, X: 3 }, kewpie: { L: 0, S: 0, X: 15 } },
-    carbonara: { breast: 200, freshpasta: { L: 50, S: 80, X: 110 }, carbonara: 122, fzbroc: 100 },
+    tenderwrap: { breast: 200, wraps: { L: 1, S: 2, X: 2 }, cheese: { L: 20, S: 30, X: 50 }, salsa: 30, spinach: 20, cucumber: 80, toms: 50, lightmayo: { L: 0, S: 0, X: 15 }, paprika: 1 },
+    burritobowl: { rice: { L: 1 / 3, S: 0.5, X: 0.75 }, breast: 200, corn: 80, capsicum: 110, salsa: 30, taco: 4, yog: 50, cheese: { L: 0, S: 30, X: 30 }, avocado: { L: 0, S: 0, X: 70 }, paprika: 1 },
+    teriyaki: { breast: 200, teriyaki_sauce: 50, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzasian: 150, sesameseed: { L: 0, S: 3, X: 3 }, kewpie: { L: 0, S: 0, X: 15 }, paprika: 1 },
+    carbonara: { breast: 200, freshpasta: { L: 50, S: 80, X: 110 }, carbonara: 122, fzbroc: 100, paprika: 1 },
     schnitzel: { crumbfillet: 1, potato: { L: 50, S: 300, X: 400 }, evap: 30, fzpeas: 100, gravy: { L: 0, S: 10, X: 10 }, spray: { L: 1, S: 1, X: 1 }, butter: { L: 0, S: 0, X: 10 } },
     koreanbeef: { mince: 200, soy: 40, honey: { L: 14, S: 21, X: 21 }, sesame: 5, garlic: 5, ginger: 5, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, eggs: { L: 0, S: 1, X: 1 }, fzbroc: 150, spray: { L: 0, S: 1, X: 1 } },
     bolognese: { mince: 200, passata: 280, fzmix: 100, garlic: 5, freshpasta: { L: 50, S: 80, X: 110 }, parm: { L: 0, S: 10, X: 20 }, olive: { L: 0, S: 0, X: 5 } },
-    redcurry: { breast: 200, curry: 15, coco: { L: 70, S: 70, X: 100 }, fzasian: 150, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fishsauce: 5 },
-    friedrice: { breast: 160, eggs: 2, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzpeas: 60, corn: { L: 0, S: 60, X: 60 }, soy: 40, oyster: 20, sesame: { L: 0, S: 5, X: 5 }, spray: { L: 1, S: 1, X: 0 }, vegoil: { L: 0, S: 0, X: 10 } },
+    redcurry: { breast: 200, curry: 15, coco: { L: 70, S: 70, X: 100 }, fzasian: 150, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fishsauce: 5, paprika: 1 },
+    friedrice: { breast: 160, eggs: 2, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzpeas: 60, corn: { L: 0, S: 60, X: 60 }, soy: 40, oyster: 20, sesame: { L: 0, S: 5, X: 5 }, spray: { L: 1, S: 1, X: 0 }, vegoil: { L: 0, S: 0, X: 10 }, paprika: 1 },
     snackplate: { eggs: { L: 2, S: 2, X: 3 }, cucumber: 80, toms: 50, cheese: { L: 0, S: 20, X: 20 } },
   };
 
