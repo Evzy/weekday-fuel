@@ -771,17 +771,21 @@ test("buysFromUnmatchedSent ignores codes already matched by rows and unknown co
 });
 
 test("buysFromRows stocks sec-2 items that have keeps when finishing a shop row", () => {
-  const realCat = require("../../main/assets/weekday_fuel/catalogue.js");
-  const potato = realCat.item("potato");
-  const row = {
-    id: "potato",
-    sec: 2,
-    woolies: { product: potato.woolies, quantity: 1, cost: 6.5, buy: "1 bag" },
-    coles: { product: potato.coles, quantity: 1, cost: 6, buy: "1 bag" },
+  const bag = {
+    id: "pantrybag", sec: 2, keeps: 21, name: "Bag", unit: "g", note: "", same: true,
+    coles: { name: "Bag", url: C + "bag-1", size: 2000, price: 6, checked: "2026-10-15" },
+    woolies: { name: "Bag", url: W + "1", stockcode: 1, size: 2000, price: 6.5, checked: "2026-10-15" },
   };
-  const opts = { sent: {}, colesSent: {}, colesId: catalogueColesId, cat: realCat };
-  assert.deepEqual(I.buysFromRows([row], "woolies", {}, {}, opts), [{ item: "potato", amount: 2000 }]);
-  assert.deepEqual(I.buysFromRows([row], "coles", {}, {}, opts), [{ item: "potato", amount: 2000 }]);
+  const bagCat = create([bag], {});
+  const row = {
+    id: "pantrybag",
+    sec: 2,
+    woolies: { product: bag.woolies, quantity: 1, cost: 6.5, buy: "1 bag" },
+    coles: { product: bag.coles, quantity: 1, cost: 6, buy: "1 bag" },
+  };
+  const opts = { sent: {}, colesSent: {}, colesId: catalogueColesId, cat: bagCat };
+  assert.deepEqual(I.buysFromRows([row], "woolies", {}, {}, opts), [{ item: "pantrybag", amount: 2000 }]);
+  assert.deepEqual(I.buysFromRows([row], "coles", {}, {}, opts), [{ item: "pantrybag", amount: 2000 }]);
   assert.deepEqual(I.buysFromRows([{ id: "rice", sec: 2, woolies: { product: { stockcode: 123, size: 1 }, quantity: 1 } }], "woolies", {}, {}, opts), []);
 });
 

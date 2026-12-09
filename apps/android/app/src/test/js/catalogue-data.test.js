@@ -73,7 +73,7 @@ test("every meal's items exist and every non-fixture item is used by a meal", ()
 });
 
 test("pack-size alternates are only on meat and the researched smaller-shop items", () => {
-  const withPacks = new Set(["breast", "mince", "ham", "eggs", "yog", "cheese", "spinach", "potato", "passata", "fzpeas"]);
+  const withPacks = new Set(["breast", "mince", "ham", "eggs", "yog", "cheese", "spinach", "passata", "fzpeas"]);
   for (const it of cat.ITEMS) {
     for (const store of ["coles", "woolies"]) {
       const p = it[store];
@@ -394,6 +394,36 @@ test("batch prep ingredients are shopped and counted against kitchen stock", () 
     ).paprika,
     1,
   );
+});
+
+test("schnitzel is chips and peas, and the mash potato and evaporated milk are retired", () => {
+  assert.equal(cat.item("potato"), undefined);
+  assert.equal(cat.item("evap"), undefined);
+  assert.deepEqual(cat.AMOUNTS.schnitzel, {
+    crumbfillet: 1,
+    chips: { L: 50, S: 300, X: 400 },
+    fzpeas: 100,
+    gravy: { L: 0, S: 10, X: 10 },
+    spray: 1,
+  });
+  const chips = cat.item("chips");
+  assert.equal(chips.woolies.stockcode, 16536);
+  assert.equal(chips.woolies.price, 6.5);
+  assert.equal(chips.woolies.size, 1000);
+  assert.equal(cat.colesId(chips.coles), "5442709");
+  assert.equal(chips.coles.price, 6.5);
+  assert.ok(cat.RETIRED.woolies["262783"]);
+  assert.ok(cat.RETIRED.coles["1206748"]);
+  assert.ok(cat.RETIRED.woolies["151917"]);
+  assert.ok(cat.RETIRED.coles["3964510"]);
+  assert.equal(cat.mealCost("schnitzel", "woolies"), 7.54);
+  assert.equal(cat.mealCost("schnitzel", "coles"), 7.54);
+  const s = MC.portion("schnitzel", "S", "woolies");
+  assert.equal(s.k, 713);
+  assert.equal(s.p, 46.6);
+  const x = MC.portion("schnitzel", "X", "woolies");
+  assert.equal(x.k, 833);
+  assert.equal(x.p, 49.3);
 });
 
 test("schnitzels: Oven Baked 2-pack first, the 190g deli schnitzel when it's out", () => {

@@ -16,6 +16,9 @@
       "8145335": { name: "Coles Cheese Shredded Tasty 700g", url: "https://www.coles.com.au/product/coles-cheese-shredded-tasty-700g-8145335" },
       "1708600": { name: "Coles Simply Sandwich Slices 24 Pack 500g", url: "https://www.coles.com.au/product/coles-simply-sandwich-slices-24-pack-500g-1708600" },
       "1957139": { name: "Frank's Redhot Original Sauce 148mL", url: "https://www.coles.com.au/product/frank's-redhot-original-sauce-148ml-1957139" },
+      "1206748": { name: "Coles Potatoes Washed 2kg", url: "https://www.coles.com.au/product/coles-potatoes-washed-2kg-1206748" },
+      "2488485": { name: "Coles Baby Washed Potatoes 1Kg", url: "https://www.coles.com.au/product/coles-baby-washed-potatoes-1kg-2488485" },
+      "3964510": { name: "Nestle Carnation Light & Creamy Evaporated Milk 340mL", url: "https://www.coles.com.au/product/nestle-carnation-light-and-creamy-evaporated-milk-340ml-3964510" },
     },
     woolies: {
       "6078660": { name: "Woolworths RSPCA Approved Chicken Thigh Fillets 550g", url: "https://www.woolworths.com.au/shop/productdetails/6078660/woolworths-rspca-approved-chicken-thigh-fillets" },
@@ -28,6 +31,9 @@
       "729026": { name: "Woolworths Tasty Shredded Cheese 500g", url: "https://www.woolworths.com.au/shop/productdetails/729026/woolworths-tasty-shredded-cheese" },
       "791364": { name: "Kraft Singles Original 432g", url: "https://www.woolworths.com.au/shop/productdetails/791364/kraft-singles-original-original" },
       "759137": { name: "Frank's RedHot Original Cayenne Pepper Hot Sauce 148mL", url: "https://www.woolworths.com.au/shop/productdetails/759137/frank-s-redhot-original-cayenne-pepper-hot-sauce" },
+      "262783": { name: "Woolworths Washed Potatoes Bag 2kg", url: "https://www.woolworths.com.au/shop/productdetails/262783/woolworths-washed-potatoes-bag" },
+      "385085": { name: "Woolworths White Washed Baby Potatoes Bag 1kg", url: "https://www.woolworths.com.au/shop/productdetails/385085/woolworths-white-washed-baby-potatoes-bag" },
+      "151917": { name: "Nestle Carnation Light & Creamy Evaporated Milk 340mL", url: "https://www.woolworths.com.au/shop/productdetails/151917/nestle-carnation-light-creamy-evaporated-milk" },
     },
   };
 
@@ -195,15 +201,9 @@
       woolies: { name: "Latina Fresh Egg Fettuccine Pasta 375g", url: "https://www.woolworths.com.au/shop/productdetails/22081/latina-fresh-egg-fettuccine-pasta", stockcode: 22081, size: 375, price: 5.8, checked: "2026-10-26" },
     },
     {
-      id: "potato", sec: 2, keeps: 21, name: "Washed potatoes", short: "Potatoes", unit: "g", note: "", same: false,
-      coles: {
-        name: "Coles Potatoes Washed 2kg", url: "https://www.coles.com.au/product/coles-potatoes-washed-2kg-1206748", size: 2000, price: 6, checked: "2026-10-15",
-        packs: [{ name: "Coles Baby Washed Potatoes 1Kg", url: "https://www.coles.com.au/product/coles-baby-washed-potatoes-1kg-2488485", size: 1000, price: 4.5, checked: "2026-10-20" }],
-      },
-      woolies: {
-        name: "Woolworths Washed Potatoes Bag 2kg", url: "https://www.woolworths.com.au/shop/productdetails/262783/woolworths-washed-potatoes-bag", stockcode: 262783, size: 2000, price: 6.5, checked: "2026-10-15",
-        packs: [{ name: "Woolworths White Washed Baby Potatoes Bag 1kg", url: "https://www.woolworths.com.au/shop/productdetails/385085/woolworths-white-washed-baby-potatoes-bag", stockcode: 385085, size: 1000, price: 4.8, checked: "2026-10-20" }],
-      },
+      id: "chips", sec: 2, name: "Light oven chips", short: "Chips", unit: "g", note: "McCain Healthy Choice straight cut. Already cooked in canola, so the spray stays on the schnitzel. A 1 kg bag is about three Standard plates", same: true,
+      coles: { name: "McCain Healthy Choice Potato Chips Straight Cut 1kg", url: "https://www.coles.com.au/product/mccain-healthy-choice-potato-chips-straight-cut-1kg-5442709", size: 1000, price: 6.5, checked: "2026-12-08" },
+      woolies: { name: "McCain Straight Cut Healthy Choice 1kg", url: "https://www.woolworths.com.au/shop/productdetails/16536/mccain-straight-cut-healthy-choice", stockcode: 16536, size: 1000, price: 6.5, checked: "2026-12-08" },
     },
     {
       id: "corn", sec: 2, name: "Corn kernels", unit: "g", note: "Lives in the pantry", same: true,
@@ -237,11 +237,6 @@
       id: "fzberry", sec: 2, name: "Frozen mixed berries", unit: "g", note: "", same: false,
       coles: { name: "Coles Frozen Mixed Berries 500g", url: "https://www.coles.com.au/product/coles-frozen-mixed-berries-500g-1301206", size: 500, price: 7, checked: "2026-10-15" },
       woolies: { name: "Woolworths Frozen Mixed Berries 500g", url: "https://www.woolworths.com.au/shop/productdetails/260010/woolworths-frozen-mixed-berries", stockcode: 260010, size: 500, price: 7, checked: "2026-10-15" },
-    },
-    {
-      id: "evap", sec: 2, name: "Light evaporated milk", unit: "mL", note: "In the baking aisle next to the condensed milk", same: true,
-      coles: { name: "Nestle Carnation Light & Creamy Evaporated Milk 340mL", url: "https://www.coles.com.au/product/nestle-carnation-light-and-creamy-evaporated-milk-340ml-3964510", size: 340, price: 3.45, checked: "2026-10-15" },
-      woolies: { name: "Nestle Carnation Light & Creamy Evaporated Milk 340mL", url: "https://www.woolworths.com.au/shop/productdetails/151917/nestle-carnation-light-creamy-evaporated-milk", stockcode: 151917, size: 340, price: 3.45, checked: "2026-10-15" },
     },
     {
       id: "coco", sec: 2, name: "Light coconut milk", unit: "mL", note: "Use 70mL per curry and freeze the rest", same: true,
@@ -412,7 +407,7 @@
     burritobowl: { rice: { L: 1 / 3, S: 0.5, X: 0.75 }, breast: 200, corn: 80, capsicum: 110, salsa: 30, taco: 4, yog: 50, cheese: { L: 0, S: 30, X: 30 }, avocado: { L: 0, S: 0, X: 70 } },
     teriyaki: { breast: 200, teriyaki_sauce: 50, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzasian: 150, sesameseed: { L: 0, S: 3, X: 3 }, kewpie: { L: 0, S: 0, X: 15 } },
     carbonara: { breast: 200, freshpasta: { L: 50, S: 80, X: 110 }, carbonara: 122, fzbroc: 100 },
-    schnitzel: { crumbfillet: 1, potato: { L: 50, S: 300, X: 400 }, evap: 30, fzpeas: 100, gravy: { L: 0, S: 10, X: 10 }, spray: { L: 1, S: 1, X: 1 }, butter: { L: 0, S: 0, X: 10 } },
+    schnitzel: { crumbfillet: 1, chips: { L: 50, S: 300, X: 400 }, fzpeas: 100, gravy: { L: 0, S: 10, X: 10 }, spray: 1 },
     koreanbeef: { mince: 200, soy: 40, honey: { L: 14, S: 21, X: 21 }, sesame: 5, garlic: 5, ginger: 5, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, eggs: { L: 0, S: 1, X: 1 }, fzbroc: 150, spray: { L: 0, S: 1, X: 1 } },
     bolognese: { mince: 200, passata: 280, fzmix: 100, garlic: 5, freshpasta: { L: 50, S: 80, X: 110 }, parm: { L: 0, S: 10, X: 20 }, olive: { L: 0, S: 0, X: 5 } },
     redcurry: { breast: 200, curry: 15, coco: { L: 70, S: 70, X: 100 }, fzasian: 150, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fishsauce: 5 },

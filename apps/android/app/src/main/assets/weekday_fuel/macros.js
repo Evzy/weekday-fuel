@@ -863,47 +863,32 @@
       "note": "Loose produce, sold each. Tried: Woolworths Capsicum Green each (135156) and Coles Capsicum Green Loose approx. 220g (7214862): no panel on either. Per 100g edible portion; the 220g each weight includes seeds/stem. AFCD Release 3 'Energy with dietary fibre, equated' (kJ); per 100g edible portion, raw."
     }
   },
-  "potato": {
-    "any": {
-      "k": 57.8,
-      "p": 2,
-      "c": 11.5,
-      "f": 0,
-      "per": "100g",
-      "src": "fsanz",
-      "fib": 1.1,
-      "food": "F007325",
-      "name": "Potato, pale skin, peeled, raw",
-      "note": "For the main products: Woolworths Washed Potatoes Bag 2kg (262783) and Coles Potatoes Washed 2kg (1206748); neither page has a panel. AFCD Release 3 has no unpeeled raw potato entry, only peeled raw by variety; 'pale skin' matches washed white potatoes. Weigh peeled potato for this entry. The 1kg baby-potato packs do have panels (rows below). AFCD Release 3 'Energy with dietary fibre, equated' (kJ); per 100g peeled raw potato.",
-      "confirm": "Recipe microwaves whole unpeeled potato; panel is FSANZ peeled raw (no unpeeled AFCD entry)."
-    }
-  },
-  "potato-pack": {
+  "chips": {
     "woolies": {
-      "k": 67.2,
-      "p": 2.3,
-      "c": 12.9,
-      "f": 0.1,
+      "k": 120.5,
+      "p": 2.7,
+      "c": 20.4,
+      "f": 2.5,
       "per": "100g",
       "src": "label",
-      "fib": 1.8,
-      "product": "Woolworths White Washed Baby Potatoes Bag 1kg",
-      "id": "385085",
-      "checked": "2026-10-27",
-      "note": "Pack-size alternative (catalogue packs[]), not the main 2kg product. Use only when the shop buys this pack. Per 100g as listed in the Woolworths product data (NIP attributes)."
+      "fib": 2.4,
+      "product": "McCain Straight Cut Healthy Choice 1kg",
+      "id": "16536",
+      "checked": "2026-12-08",
+      "note": "504 kJ per 100 g on the Woolworths panel (120 Cal). Protein 2.7 g, fat 2.5 g, carbohydrate 20.4 g, sodium 36 mg. Fibre is not on that panel; 2.4 g is the CHOICE listing for this pack. Same barcode 9310174001347 at Coles. As sold, frozen."
     },
     "coles": {
-      "k": 56.9,
-      "p": 2,
-      "c": 11.5,
-      "f": 0,
+      "k": 120.5,
+      "p": 2.7,
+      "c": 20.4,
+      "f": 2.5,
       "per": "100g",
       "src": "label",
-      "fib": 1.1,
-      "product": "Coles Baby Potatoes White 1Kg",
-      "id": "2488485",
-      "checked": "2026-10-27",
-      "note": "Pack-size alternative (catalogue packs[]), not the main 2kg product. Coles now titles it 'Coles Baby Potatoes White 1Kg'. Macros match AFCD F007325 apart from energy (238 vs 242 kJ). Per 100g/ml column of the Coles product page panel; page prints 57 Cal."
+      "fib": 2.4,
+      "product": "McCain Healthy Choice Potato Chips Straight Cut 1kg",
+      "id": "5442709",
+      "checked": "2026-12-08",
+      "note": "Same pack as Woolworths stockcode 16536 (barcode 9310174001347). Panel figures are the Woolworths per 100 g column; fibre 2.4 g is the CHOICE listing because the Woolworths panel leaves fibre blank. As sold, frozen."
     }
   },
   "corn": {
@@ -1080,32 +1065,6 @@
       "id": "1301206",
       "checked": "2026-10-27",
       "note": "Per 100g/ml column of the Coles product page panel (40.8 Cal printed)."
-    }
-  },
-  "evap": {
-    "woolies": {
-      "k": 96.8,
-      "p": 7,
-      "c": 13.5,
-      "f": 1.4,
-      "per": "100mL",
-      "src": "label",
-      "product": "Nestle Carnation Light & Creamy Evaporated Milk 340mL",
-      "id": "151917",
-      "checked": "2026-10-27",
-      "note": "The Woolworths page and product data show the panel as 'Not Available'. Values are the manufacturer's panel for this exact product (Nestle Professional page). The identical panel is on the Coles page for the same 340mL can (3964510). Per 100mL; the app measures evap in mL, so no density conversion is needed. Nestle prints 97 Cal."
-    },
-    "coles": {
-      "k": 96.8,
-      "p": 7,
-      "c": 13.5,
-      "f": 1.4,
-      "per": "100mL",
-      "src": "label",
-      "product": "Nestle Carnation Light & Creamy Evaporated Milk 340mL",
-      "id": "3964510",
-      "checked": "2026-10-27",
-      "note": "Per 100mL (serving 100mL)."
     }
   },
   "coco": {

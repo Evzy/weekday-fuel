@@ -85,9 +85,10 @@ test("every panel whose note asks to confirm has a confirm flag", () => {
   }
 });
 
-test("main potato uses FSANZ not baby-potato pack panels", () => {
-  assert.ok(PANELS.potato.any);
-  assert.equal(PANELS.potato.woolies, undefined);
-  assert.equal(PANELS.potato.coles, undefined);
-  assert.ok(PANELS["potato-pack"].woolies);
+test("light oven chips use the Healthy Choice panel at both stores", () => {
+  assert.equal(PANELS.chips.woolies.id, "16536");
+  assert.equal(PANELS.chips.coles.id, "5442709");
+  assert.equal(PANELS.chips.woolies.k, PANELS.chips.coles.k);
+  assert.equal(PANELS.potato, undefined);
+  assert.equal(PANELS.evap, undefined);
 });
