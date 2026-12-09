@@ -69,8 +69,8 @@ android {
         applicationId = "dev.weekdayfuel.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 63
-        versionName = "0.34.3"
+        versionCode = 64
+        versionName = "0.34.4"
         // GitHub Releases updater (checked on cold start). CI / downloaded APKs have no local.properties,
         // so default to the public releases repo. Forks: set UPDATE_GITHUB_* in local.properties or env.
         val updateOwner = escapeForBuildConfigString(
