@@ -111,6 +111,19 @@ test("every Woolworths stockcode is unique across main products and packs", () =
   assert.equal(new Set(codes).size, codes.length);
 });
 
+test("every ingredient a meal uses can be bought at Coles", () => {
+  const used = new Set();
+  for (const meal of Object.keys(cat.AMOUNTS)) {
+    for (const id of Object.keys(cat.AMOUNTS[meal])) used.add(id);
+  }
+  for (const id of used) {
+    const it = cat.item(id);
+    assert.ok(it && it.coles && it.coles.price > 0 && cat.colesId(it.coles), id + " has no Coles product");
+  }
+  const rows = cat.shopList({ schnitzel: 1, brekwrap: 1, tenderwrap: 1 }, 1);
+  assert.deepEqual(cat.storeTotals(rows, "coles", {}).missed, []);
+});
+
 test("the Fewest items meals price at both stores", () => {
   const rows = cat.shopList({ toasty: 2, tenderwrap: 2, burritobowl: 2, carbonara: 2 }, 5);
   for (const store of ["coles", "woolies"]) assert.ok(cat.storeTotals(rows, store, {}).total > 0, store);
@@ -404,6 +417,7 @@ test("schnitzel is chips and peas, and the mash potato and evaporated milk are r
     chips: { L: 50, S: 300, X: 400 },
     fzpeas: 100,
     gravy: { L: 0, S: 10, X: 10 },
+    ham: { L: 0, S: 60, X: 60 },
     spray: 1,
   });
   const chips = cat.item("chips");
@@ -416,14 +430,17 @@ test("schnitzel is chips and peas, and the mash potato and evaporated milk are r
   assert.ok(cat.RETIRED.coles["1206748"]);
   assert.ok(cat.RETIRED.woolies["151917"]);
   assert.ok(cat.RETIRED.coles["3964510"]);
-  assert.equal(cat.mealCost("schnitzel", "woolies"), 7.54);
-  assert.equal(cat.mealCost("schnitzel", "coles"), 7.54);
+  assert.equal(cat.mealCost("schnitzel", "woolies"), 9.22);
+  assert.equal(cat.mealCost("schnitzel", "coles"), 5.88);
   const s = MC.portion("schnitzel", "S", "woolies");
-  assert.equal(s.k, 713);
-  assert.equal(s.p, 46.6);
+  assert.equal(s.k, 771);
+  assert.equal(s.p, 56.8);
   const x = MC.portion("schnitzel", "X", "woolies");
-  assert.equal(x.k, 833);
-  assert.equal(x.p, 49.3);
+  assert.equal(x.k, 892);
+  assert.equal(x.p, 59.5);
+  const colesS = MC.portion("schnitzel", "S", "coles");
+  assert.equal(colesS.k, 815);
+  assert.equal(colesS.p, 45.7);
 });
 
 test("schnitzels: Oven Baked 2-pack first, the 190g deli schnitzel when it's out", () => {
@@ -435,6 +452,10 @@ test("schnitzels: Oven Baked 2-pack first, the 190g deli schnitzel when it's out
   assert.ok(cat.RETIRED.woolies["130110"]);
   assert.ok(cat.RETIRED.woolies["130108"]);
   assert.equal(PANELS.crumbfillet.woolies.id, "433238");
+  assert.equal(cat.colesId(cat.item("crumbfillet").coles), "5969865");
+  assert.equal(cat.item("crumbfillet").coles.price, 7.6);
+  assert.equal(cat.item("crumbfillet").coles.size, 4);
+  assert.equal(PANELS.crumbfillet.coles.unitG, 150);
   assert.equal(PANELS["crumbfillet-fallback"].woolies.id, "351196");
   assert.equal(PANELS["crumbfillet-fallback"].woolies.unitG, 190);
   const main = MC.portion("schnitzel", "L", "woolies");

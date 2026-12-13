@@ -613,8 +613,8 @@
       "fib": 34,
       "product": "Mission Carb Balance Wrap 6 Pack 288g",
       "id": "8566038",
-      "checked": "2026-10-27",
-      "note": "Coles product page (embedded NIP data). Catalogue has coles: null (listed as unavailable on 2026-10-15), but on 2026-10-27 the page reports availability true. Panel identical to Woolworths. as sold"
+      "checked": "2026-12-14",
+      "note": "Coles product page (embedded NIP data). In stock at $5.50 on 2026-12-14 (usually $6.70). Per 48g wrap: 398 kJ, 6.4g P, 2.3g F, 4.3g C, 16.3g fibre. Panel identical to Woolworths. as sold"
     }
   },
   "bread": {
@@ -717,7 +717,21 @@
       "product": "Woolworths Oven Baked Chicken Breast Schnitzels 350g",
       "id": "433238",
       "checked": "2026-11-23",
-      "note": "Woolworths product page (structured NIP). 611 kJ per 100g. Per 175g fillet: 1070 kJ (255.7 kcal), 32.9g P, 4.2g F, sat '<1.8g', 19.2g C, 3.5g fibre. 63% RSPCA breast fillet. Woolworths only. as sold (chilled, uncooked)"
+      "note": "Woolworths product page (structured NIP). 611 kJ per 100g. Per 175g fillet: 1070 kJ (255.7 kcal), 32.9g P, 4.2g F, sat '<1.8g', 19.2g C, 3.5g fibre. 63% RSPCA breast fillet. as sold (chilled, uncooked)"
+    },
+    "coles": {
+      "k": 191.2,
+      "p": 15.1,
+      "c": 10.2,
+      "f": 9.8,
+      "fib": 0.9,
+      "per": "100g",
+      "src": "label",
+      "unitG": 150,
+      "product": "Coles RSPCA Approved Chicken Breast Schnitzel Plain Crumb 600g",
+      "id": "5969865",
+      "checked": "2026-12-14",
+      "note": "Coles product page (embedded NIP data). 800 kJ per 100g. One schnitzel is about 150g (4 in the 600g pack): 1200 kJ (287 kcal), 22.6g P, 14.7g F, 15.3g C, 1.35g fibre. 60% chicken breast. as sold (chilled, uncooked)"
     }
   },
   "crumbfillet-fallback": {

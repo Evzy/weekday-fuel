@@ -141,8 +141,8 @@
       },
     },
     {
-      id: "wraps", sec: 1, keeps: 14, name: "Mission Carb Balance wraps", short: "Wrap", unit: "wraps", unitSize: 48, note: "Coles lists the 6 pack (8566038) but as unavailable with no price. Woolworths special (usually $6.60). Freeze half", same: false,
-      coles: null,
+      id: "wraps", sec: 1, keeps: 14, name: "Mission Carb Balance wraps", short: "Wrap", unit: "wraps", unitSize: 48, note: "Coles special $5.50 (usually $6.70). Woolworths special (usually $6.60). Freeze half", same: false,
+      coles: { name: "Mission Carb Balance Wrap 6 Pack 288g", url: "https://www.coles.com.au/product/mission-carb-balance-wrap-6-pack-288g-8566038", size: 6, price: 5.5, checked: "2026-12-14" },
       woolies: { name: "Mission Carb Balance Original Wraps 6 pack", url: "https://www.woolworths.com.au/shop/productdetails/919345/mission-carb-balance-original-wraps", stockcode: 919345, size: 6, price: 5.6, checked: "2026-10-15" },
     },
     {
@@ -270,8 +270,8 @@
       },
     },
     {
-      id: "crumbfillet", sec: 2, name: "Crumbed chicken breast schnitzels", short: "Crumbed schnitzels", unit: "fillets", unitSize: 175, note: "Woolworths only: whole breast fillets, 63% chicken. If they're out, the $3 deli schnitzel stands in (190g, more fat). Both are chilled: freeze any you won't cook within 2 days. Coles has no lean equivalent", same: false,
-      coles: null,
+      id: "crumbfillet", sec: 2, name: "Crumbed chicken breast schnitzels", short: "Crumbed schnitzels", unit: "fillets", unitSize: 175, note: "Woolworths is two 175g oven-baked breast fillets, 63% chicken. Coles is four schnitzels of about 150g, 60% chicken, with more crumb. If the Woolworths pack is out, the $3 deli schnitzel stands in (190g, more fat). Chilled: freeze any you won't cook within 2 days", same: false,
+      coles: { name: "Coles RSPCA Approved Chicken Breast Schnitzel Plain Crumb 600g", url: "https://www.coles.com.au/product/coles-rspca-approved-chicken-breast-schnitzel-plain-crumb-600g-5969865", size: 4, price: 7.6, checked: "2026-12-14" },
       woolies: {
         name: "Woolworths Oven Baked Chicken Breast Schnitzels 350g", url: "https://www.woolworths.com.au/shop/productdetails/433238/woolworths-oven-baked-chicken-breast-schnitzels", stockcode: 433238, size: 2, price: 10, checked: "2026-11-23",
         fallback: { name: "Chicken Schnitzel Crumbed From The Deli each", url: "https://www.woolworths.com.au/shop/productdetails/351196/chicken-schnitzel-crumbed-from-the-deli", stockcode: 351196, size: 1, price: 3, checked: "2026-11-23" },
@@ -407,7 +407,7 @@
     burritobowl: { rice: { L: 1 / 3, S: 0.5, X: 0.75 }, breast: 200, corn: 80, capsicum: 110, salsa: 30, taco: 4, yog: 50, cheese: { L: 0, S: 30, X: 30 }, avocado: { L: 0, S: 0, X: 70 } },
     teriyaki: { breast: 200, teriyaki_sauce: 50, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fzasian: 150, sesameseed: { L: 0, S: 3, X: 3 }, kewpie: { L: 0, S: 0, X: 15 } },
     carbonara: { breast: 200, freshpasta: { L: 50, S: 80, X: 110 }, carbonara: 122, fzbroc: 100 },
-    schnitzel: { crumbfillet: 1, chips: { L: 50, S: 300, X: 400 }, fzpeas: 100, gravy: { L: 0, S: 10, X: 10 }, spray: 1 },
+    schnitzel: { crumbfillet: 1, chips: { L: 50, S: 300, X: 400 }, fzpeas: 100, gravy: { L: 0, S: 10, X: 10 }, ham: { L: 0, S: 60, X: 60 }, spray: 1 },
     koreanbeef: { mince: 200, soy: 40, honey: { L: 14, S: 21, X: 21 }, sesame: 5, garlic: 5, ginger: 5, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, eggs: { L: 0, S: 1, X: 1 }, fzbroc: 150, spray: { L: 0, S: 1, X: 1 } },
     bolognese: { mince: 200, passata: 280, fzmix: 100, garlic: 5, freshpasta: { L: 50, S: 80, X: 110 }, parm: { L: 0, S: 10, X: 20 }, olive: { L: 0, S: 0, X: 5 } },
     redcurry: { breast: 200, curry: 15, coco: { L: 70, S: 70, X: 100 }, fzasian: 150, rice: { L: 1 / 3, S: 0.5, X: 0.75 }, fishsauce: 5 },

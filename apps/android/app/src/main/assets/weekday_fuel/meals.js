@@ -134,20 +134,20 @@
     },
     {
       id: "schnitzel", name: "Chicken schnitzel, chips & peas", slots: ["main"], cuisine: "Pub classic", mins: 5, prep: "cook", remake: "YES-style chicken schnitzel",
-      core: "1 crumbed chicken breast schnitzel (175g)",
+      core: "1 crumbed chicken schnitzel",
       t: {
-        L: { cost: 5.78, what: "A few chips, no gravy" },
-        S: { cost: 7.54, what: "Chips and gravy" },
-        X: { cost: 8.19, what: "A big pile of chips and gravy" },
+        L: { cost: 4.23, what: "A few chips, no gravy" },
+        S: { cost: 7.55, what: "Chips, gravy and ham" },
+        X: { cost: 8.2, what: "A big pile of chips, gravy and ham" },
       },
       extras: ["Salt and pepper"],
       steps: [
         "Heat the oven to 220 °C and the air fryer to 180 °C.",
         "Spray the schnitzel with oil and air-fry it, turning halfway, until golden and piping hot in the middle: about 15 min from the fridge, 20 min from frozen (check the pack directions).",
         "Spread the frozen chips in one layer on a tray. Bake until golden, turning once, about 20 min (check the pack).",
-        "Microwave the peas, covered, for 2–3 min. On Standard and Loaded, whisk the gravy powder with boiling water from the kettle.",
+        "Microwave the peas, covered, for 2–3 min. On Standard and Loaded, warm the ham and whisk the gravy powder with boiling water from the kettle.",
       ],
-      note: "About 20 min start to finish, 5 of them hands-on. The chips are already cooked in canola, so nothing to cut and no mash. Woolworths only for the schnitzel: Coles has no crumbed breast this lean.",
+      note: "About 20 min start to finish, 5 of them hands-on. The chips are already cooked in canola. A Coles schnitzel is about 150g and less meaty than the Woolworths 175g fillet, so Standard and Loaded add ham. Freeze any schnitzels you won't cook within 2 days.",
     },
     {
       id: "koreanbeef", name: "Korean beef mince bowl", slots: ["main"], cuisine: "Korean", mins: 10, prep: "quick",
