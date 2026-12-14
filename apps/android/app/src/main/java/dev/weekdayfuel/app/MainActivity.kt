@@ -435,6 +435,7 @@ class MainActivity : ComponentActivity() {
                 coles.cancelSend()
                 replyToPage(HostMessages.colesTrolleyFailure(getString(R.string.coles_login_cancelled)))
             }
+            if (coles.hasPendingPrices) coles.failPricesForDismiss()
         }
         coles.visible = false
     }
@@ -482,11 +483,20 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun onColesTrolleyNeedsLogin() {
-            if (!colesScreen.isShowing) showColes(ColesUrls.HOME_URL)
+            if (!colesScreen.isShowing) {
+                coles.visible = true
+                if (coles.shouldOpenLoginForm()) coles.load(ColesUrls.LOGIN_URL)
+                colesScreen.show()
+            }
             loginShownForColesSend = true
-            colesScreen.setStatus(getString(R.string.coles_login_status))
-            colesScreen.setAction(getString(R.string.coles_send_now)) { coles.retryNow() }
-            replyToPage(HostMessages.colesTrolleyLogin())
+            if (coles.hasPendingSend) {
+                colesScreen.setStatus(getString(R.string.coles_login_status))
+                colesScreen.setAction(getString(R.string.coles_send_now)) { coles.retryNow() }
+                replyToPage(HostMessages.colesTrolleyLogin())
+            } else {
+                colesScreen.setStatus(getString(R.string.coles_login_prices))
+                colesScreen.setAction(getString(R.string.coles_logged_in)) { coles.retryPrices() }
+            }
         }
 
         override fun onColesTrolley(state: ColesTrolleyState) {

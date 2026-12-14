@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.WebResourceError
@@ -43,6 +44,8 @@ class ColesSession(private val context: Context) {
     private var pendingSendKeep: List<String>? = null
     private var sendPolling = false
     private var loginNotified = false
+    private var promptedLogin = false
+    private var notReadySince = 0L
     private var clearHistoryOnLoad = false
     private var pageLoading = false
     private var needsFreshPage = false
@@ -72,6 +75,21 @@ class ColesSession(private val context: Context) {
 
     val hasPendingSend: Boolean get() = pendingSend != null
 
+    val hasPendingPrices: Boolean get() = pending != null
+
+    fun onLoginPage(): Boolean {
+        val uri = webView.url?.let(Uri::parse) ?: return false
+        return ColesUrls.isLoginPage(uri.scheme, uri.host, uri.path)
+    }
+
+    /** Open the login form only from the shop or a blank page. Leave a login page or an identity provider alone. */
+    fun shouldOpenLoginForm(): Boolean {
+        val uri = webView.url?.let(Uri::parse) ?: return true
+        if (uri.scheme != "https") return true
+        if (ColesUrls.isLoginPage(uri.scheme, uri.host, uri.path)) return false
+        return ColesUrls.isColesPage(uri.scheme, uri.host)
+    }
+
     val webView: WebView =
         WebView(context).apply {
             settings.javaScriptEnabled = true
@@ -98,6 +116,8 @@ class ColesSession(private val context: Context) {
         pendingSendKeep = keep
         sendPolling = false
         loginNotified = false
+        promptedLogin = false
+        notReadySince = 0L
         handler.removeCallbacks(sendPoller)
         handler.removeCallbacks(sendRetry)
         armSendWatchdog()
@@ -116,6 +136,8 @@ class ColesSession(private val context: Context) {
         if (destroyed) return
         pending = ids
         polling = false
+        promptedLogin = false
+        notReadySince = 0L
         handler.removeCallbacks(poller)
         handler.removeCallbacks(retry)
         handler.removeCallbacks(watchdog)
@@ -144,9 +166,11 @@ class ColesSession(private val context: Context) {
 
     private fun start() {
         val ids = pending ?: return
-        if (pageLoading || !onColesPage()) return
+        if (pageLoading || !onColesPage() || onLoginPage()) return
         handler.removeCallbacks(poller)
         handler.removeCallbacks(retry)
+        handler.removeCallbacks(watchdog)
+        handler.postDelayed(watchdog, TIMEOUT_MS)
         polling = true
         webView.evaluateJavascript("$script\nwindow.__weekdayFuelColesPrices.start(${ColesPricesJson.idsToJson(ids)});", null)
         handler.postDelayed(poller, POLL_MS)
@@ -164,8 +188,9 @@ class ColesSession(private val context: Context) {
                     if (!pageLoading) start()
                 }
                 ColesPricesPhase.NOT_READY -> {
-                    // No key or store yet (e.g. a check page); try again shortly, until the watchdog gives up.
+                    // No key or store yet. A real shop page gets them quickly; staying without them means log in.
                     polling = false
+                    if (promptIfNotLoggedIn()) return@evaluateJavascript
                     handler.postDelayed(retry, RETRY_MS)
                 }
                 ColesPricesPhase.IDLE, ColesPricesPhase.FETCHING -> handler.postDelayed(poller, POLL_MS)
@@ -202,7 +227,7 @@ class ColesSession(private val context: Context) {
     private fun startSend() {
         val lines = pendingSend ?: return
         // The script's relative /api/bff requests only exist on www.coles.com.au, not on the login pages.
-        if (pageLoading || !onColesPage()) return
+        if (pageLoading || !onColesPage() || onLoginPage()) return
         handler.removeCallbacks(sendRetry)
         handler.removeCallbacks(sendPoller)
         sendPolling = true
@@ -214,7 +239,7 @@ class ColesSession(private val context: Context) {
 
     private fun retrySend() {
         // Off the shop site (e.g. on the login pages), the next Coles page load restarts the send.
-        if (pendingSend == null || pageLoading || !onColesPage()) return
+        if (pendingSend == null || pageLoading || !onColesPage() || onLoginPage()) return
         if (loginNotified) armSendWatchdog()
         startSend()
     }
@@ -222,7 +247,22 @@ class ColesSession(private val context: Context) {
     /** The owner says they've logged in: re-check now, from the shop site if they're elsewhere. */
     fun retryNow() {
         if (destroyed || pendingSend == null || sendPolling) return
-        if (pageLoading || !onColesPage()) webView.loadUrl(ColesUrls.HOME_URL) else retrySend()
+        promptedLogin = false
+        notReadySince = 0L
+        if (pageLoading || !onColesPage() || onLoginPage()) webView.loadUrl(ColesUrls.HOME_URL) else retrySend()
+    }
+
+    /** The owner says they've logged in, and only prices were waiting. */
+    fun retryPrices() {
+        if (destroyed || pending == null || polling) return
+        promptedLogin = false
+        notReadySince = 0L
+        handler.removeCallbacks(watchdog)
+        if (pageLoading || !onColesPage() || onLoginPage()) webView.loadUrl(ColesUrls.HOME_URL) else start()
+    }
+
+    fun failPricesForDismiss() {
+        fail(context.getString(R.string.coles_login_cancelled))
     }
 
     private fun pollSend() {
@@ -239,15 +279,12 @@ class ColesSession(private val context: Context) {
                 ColesTrolleyPhase.IDLE, ColesTrolleyPhase.FETCHING -> handler.postDelayed(sendPoller, POLL_MS)
                 ColesTrolleyPhase.NOT_READY -> {
                     sendPolling = false
+                    if (promptIfNotLoggedIn()) return@evaluateJavascript
                     handler.postDelayed(sendRetry, RETRY_MS)
                 }
                 ColesTrolleyPhase.NEEDS_LOGIN -> {
                     sendPolling = false
-                    // No time limit and no timer while the owner logs in: Coles is asked again only when a Coles page
-                    // loads or the owner taps Send now, so the trolley isn't hit repeatedly while logged out.
-                    handler.removeCallbacks(sendWatchdog)
-                    if (!loginNotified) listener?.onColesTrolleyNeedsLogin()
-                    loginNotified = true
+                    promptLogin()
                 }
                 ColesTrolleyPhase.DONE -> {
                     clearSend()
@@ -263,6 +300,32 @@ class ColesSession(private val context: Context) {
                 }
             }
         }
+    }
+
+    /** Logged out, or the shop page never got a store. Show Coles and wait; don't burn the timeout. */
+    private fun promptIfNotLoggedIn(): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        if (notReadySince == 0L) notReadySince = now
+        if (!ColesUrls.promptForLogin(onLoginPage(), now - notReadySince)) return false
+        promptLogin()
+        return true
+    }
+
+    private fun promptLogin() {
+        if (destroyed) return
+        if (pending == null && pendingSend == null) return
+        val first = !promptedLogin
+        promptedLogin = true
+        polling = false
+        sendPolling = false
+        handler.removeCallbacks(watchdog)
+        handler.removeCallbacks(sendWatchdog)
+        handler.removeCallbacks(poller)
+        handler.removeCallbacks(sendPoller)
+        handler.removeCallbacks(retry)
+        handler.removeCallbacks(sendRetry)
+        loginNotified = true
+        if (first) listener?.onColesTrolleyNeedsLogin()
     }
 
     private fun failSend(message: String) {
@@ -290,6 +353,7 @@ class ColesSession(private val context: Context) {
         override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
             pageLoading = true
             needsFreshPage = false
+            notReadySince = 0L
         }
 
         override fun onPageFinished(view: WebView, url: String?) {
@@ -298,7 +362,13 @@ class ColesSession(private val context: Context) {
                 clearHistoryOnLoad = false
                 view.clearHistory()
             }
-            val coles = url?.let(Uri::parse)?.let { ColesUrls.isColesPage(it.scheme, it.host) } == true
+            val uri = url?.let(Uri::parse)
+            val coles = uri?.let { ColesUrls.isColesPage(it.scheme, it.host) } == true
+            val login = uri?.let { ColesUrls.isLoginPage(it.scheme, it.host, it.path) } == true
+            if ((pending != null || pendingSend != null) && (login || (uri?.scheme == "https" && !coles))) {
+                promptLogin()
+                return
+            }
             if (pending != null && !polling && coles) start()
             if (pendingSend != null && !sendPolling && coles) {
                 if (loginNotified) armSendWatchdog()
