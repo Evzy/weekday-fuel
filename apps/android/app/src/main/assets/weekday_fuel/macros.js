@@ -495,16 +495,16 @@
       "note": "Woolworths product page (text NIP) (deli, sold per kg; panel is per 1kg / 40 x 25g). Fibre printed as 1.8g/100g (0.45g/serve), which looks like a data-entry error for a ham (fibre equals the carbohydrate figure). as sold"
     },
     "coles": {
-      "k": 93.7,
-      "p": 13.8,
-      "c": 3.3,
-      "f": 2.6,
+      "k": 92.5,
+      "p": 15.5,
+      "c": 2.5,
+      "f": 2.2,
       "per": "100g",
       "src": "label",
-      "product": "The Deli Shaved Leg Ham 250g",
-      "id": "1476946",
-      "checked": "2026-10-27",
-      "note": "Coles product page (embedded NIP data). Saturated fat printed 'LESS THAN 1.0 g'. Sodium is NOT listed on the Coles panel. Per 50g: 196 kJ, 6.9g P, 1.3g F, 1.7g C. as sold"
+      "product": "Don Leg Ham Shaved 200g",
+      "id": "6284567",
+      "checked": "2026-12-14",
+      "note": "Coles product page (embedded NIP data), in stock at Coles Elsternwick. 387 kJ per 100g. Saturated fat printed 'LESS THAN 1 g'. Fibre not listed. Sodium 934 mg per 100g. Serving 40g (5 per 200g pack): 155 kJ, 6.2g P. The Deli 250g pack (1476946) is not delivered from Elsternwick. as sold"
     }
   },
   "yog": {
@@ -792,17 +792,17 @@
       "note": "Woolworths product page (text NIP). Saturated and sugars '<1.0g', sodium '<5mg' per 100g. Per half pouch fat 1.2g. Pouch 250g; serving 125g (half pouch), 2 per pouch. Per half pouch: 879 kJ (210.1 kcal), 4.5g P, 3.5g fibre, 42.8g C, sodium '<6mg'. Whole pouch 1758 kJ (420.2 kcal). as sold (cooked rice in pouch)"
     },
     "coles": {
-      "k": 168,
-      "p": 3.6,
-      "c": 34.2,
-      "f": 1,
+      "k": 137.4,
+      "p": 3,
+      "c": 27.4,
+      "f": 1.3,
       "per": "100g",
       "src": "label",
-      "fib": 2.8,
-      "product": "Sunrice Microwave Long Grain Rice Pouch 250g",
-      "id": "4854391",
-      "checked": "2026-10-27",
-      "note": "Coles product page (embedded NIP data). Saturated and sugars 'LESS THAN 1 g', sodium 'LESS THAN 5 mg'. Per half pouch fat 1.3g (Woolworths 1.2). Pouch 250g; serving 125g (half pouch), 2 per pouch. Per half pouch: 879 kJ (210.1 kcal), 4.5g P, 3.5g fibre, 42.8g C, sodium '<6mg'. Whole pouch 1758 kJ (420.2 kcal). as sold (cooked rice in pouch)"
+      "fib": 1.3,
+      "product": "Coles Microwave Rice Long Grain White 250g",
+      "id": "8471339",
+      "checked": "2026-12-14",
+      "note": "Coles product page (embedded NIP data), in stock at Coles Elsternwick. 575 kJ per 100g (page also prints 138 Cal). Saturated fat 0.34g, sugars 0.09g, sodium 6.51 mg. Fibre printed 1.26g, stored as 1.3g. Sunrice long grain 250g (4854391) is not delivered from Elsternwick. as sold (cooked rice in pouch)"
     }
   },
   "spinach": {
@@ -892,17 +892,17 @@
       "note": "504 kJ per 100 g on the Woolworths panel (120 Cal). Protein 2.7 g, fat 2.5 g, carbohydrate 20.4 g, sodium 36 mg. Fibre is not on that panel; 2.4 g is the CHOICE listing for this pack. Same barcode 9310174001347 at Coles. As sold, frozen."
     },
     "coles": {
-      "k": 120.5,
-      "p": 2.7,
-      "c": 20.4,
-      "f": 2.5,
+      "k": 122.6,
+      "p": 2.3,
+      "c": 21.5,
+      "f": 2.4,
       "per": "100g",
       "src": "label",
-      "fib": 2.4,
-      "product": "McCain Healthy Choice Potato Chips Straight Cut 1kg",
-      "id": "5442709",
-      "checked": "2026-12-08",
-      "note": "Same pack as Woolworths stockcode 16536 (barcode 9310174001347). Panel figures are the Woolworths per 100 g column; fibre 2.4 g is the CHOICE listing because the Woolworths panel leaves fibre blank. As sold, frozen."
+      "fib": 2.5,
+      "product": "Coles Simply Straight Cut Chips 1kg",
+      "id": "6477470",
+      "checked": "2026-12-14",
+      "note": "Coles product page (embedded NIP data), in stock at Coles Elsternwick. 513 kJ per 100g (page also prints 123 Cal). Saturated fat 0.3g, sugars 0.2g, sodium 80 mg, fibre 2.5g. McCain Healthy Choice 1kg (5442709) is not delivered from Elsternwick. As sold, frozen."
     }
   },
   "corn": {
@@ -1461,17 +1461,17 @@
   },
   "honey": {
     "coles": {
-      "k": 339.4,
-      "p": 0.3,
-      "c": 83.1,
+      "k": 337,
+      "p": 1,
+      "c": 82.1,
       "f": 0,
       "per": "100g",
       "src": "label",
       "fib": 0,
-      "product": "Coles Simply Pure Honey Squeeze 400g",
-      "id": "1809867",
-      "checked": "2026-10-27",
-      "note": "Panel also prints 339 Cal/100 g."
+      "product": "Coles 100% Australian Pure Honey Squeeze 250g",
+      "id": "6928681",
+      "checked": "2026-12-14",
+      "note": "Coles product page (embedded NIP data), in stock at Coles Elsternwick. 1410 kJ per 100g (page also prints 338 Cal). Sodium 14 mg. The 400g Simply bottle (1809867) is not delivered from Elsternwick."
     },
     "woolies": {
       "k": 339.4,

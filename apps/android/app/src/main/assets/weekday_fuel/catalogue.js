@@ -7,7 +7,10 @@
   /* Old products no longer in ITEMS; keys are Coles ids / Woolworths stockcodes as strings. */
   var RETIRED = {
     coles: {
-      "6284567": { name: "Don Leg Ham Shaved 200g", url: "https://www.coles.com.au/product/don-leg-ham-shaved-200g-6284567" },
+      "1476946": { name: "The Deli Shaved Leg Ham 250g", url: "https://www.coles.com.au/product/the-deli-shaved-leg-ham-250g-1476946" },
+      "4854391": { name: "Sunrice Microwave Long Grain Rice Pouch 250g", url: "https://www.coles.com.au/product/sunrice-microwave-long-grain-rice-pouch-250g-4854391" },
+      "5442709": { name: "McCain Healthy Choice Potato Chips Straight Cut 1kg", url: "https://www.coles.com.au/product/mccain-healthy-choice-potato-chips-straight-cut-1kg-5442709" },
+      "1809867": { name: "Coles Simply Pure Honey Squeeze 400g", url: "https://www.coles.com.au/product/coles-simply-pure-honey-squeeze-400g-1809867" },
       "2263328": { name: "Coles RSPCA Approved Chicken Thigh Fillets Large Pack approx. 1.2kg", url: "https://www.coles.com.au/product/coles-rspca-approved-chicken-thigh-fillets-large-pack-approx.-1.2kg-2263328" },
       "2263317": { name: "Coles RSPCA Chicken Thigh Fillets Small Pack approx. 700g", url: "https://www.coles.com.au/product/coles-rspca-chicken-thigh-fillets-small-pack-approx.-700g-2263317" },
       "206196": { name: "San Remo Spaghetti No 5 500g", url: "https://www.coles.com.au/product/san-remo-spaghetti-no-5-500g-206196" },
@@ -120,8 +123,8 @@
       },
     },
     {
-      id: "ham", sec: 1, keeps: 5, name: "Shaved ham", short: "Ham", unit: "g", note: "Coles doesn't sell deli ham by weight online, so a 250g pack instead", same: false,
-      coles: { name: "The Deli Shaved Leg Ham 250g", url: "https://www.coles.com.au/product/the-deli-shaved-leg-ham-250g-1476946", size: 250, price: 6, checked: "2026-10-18" },
+      id: "ham", sec: 1, keeps: 5, name: "Shaved ham", short: "Ham", unit: "g", note: "Don 200g pack. The Deli 250g pack is not delivered from Coles Elsternwick", same: false,
+      coles: { name: "Don Leg Ham Shaved 200g", url: "https://www.coles.com.au/product/don-leg-ham-shaved-200g-6284567", size: 200, price: 5, checked: "2026-12-14" },
       woolies: { name: "D'Orsogna Ham Leg Triple Smoked 97% Fat Free Shaved From The Deli", url: "https://www.woolworths.com.au/shop/productdetails/175734/d-orsogna-ham-leg-triple-smoked-97-fat-free-shaved-from-the-deli", stockcode: 175734, perKg: true, size: 1, price: 28, checked: "2026-10-15" },
     },
     {
@@ -191,8 +194,8 @@
       woolies: { name: "Woolworths Capsicum Green, each", url: "https://www.woolworths.com.au/shop/productdetails/135156/woolworths-capsicum-green", stockcode: 135156, size: 220, price: 1.48, checked: "2026-10-15" },
     },
     {
-      id: "rice", sec: 2, name: "Microwave rice pouch", unit: "pouches", unitSize: 250, note: "Often $2.50 on special", same: true,
-      coles: { name: "Sunrice Microwave Long Grain Rice Pouch 250g", url: "https://www.coles.com.au/product/sunrice-microwave-long-grain-rice-pouch-250g-4854391", size: 1, price: 3, checked: "2026-10-15" },
+      id: "rice", sec: 2, name: "Microwave rice pouch", unit: "pouches", unitSize: 250, note: "Woolworths is the Sunrice pouch. Coles Elsternwick does not deliver that pouch, so the Coles long grain 250g", same: false,
+      coles: { name: "Coles Microwave Rice Long Grain White 250g", url: "https://www.coles.com.au/product/coles-microwave-rice-long-grain-white-250g-8471339", size: 1, price: 1.5, checked: "2026-12-14" },
       woolies: { name: "Sunrice Microwave White Long Grain Rice Pouch 250g", url: "https://www.woolworths.com.au/shop/productdetails/244755/sunrice-microwave-white-long-grain-rice-pouch", stockcode: 244755, size: 1, price: 3, checked: "2026-10-15" },
     },
     {
@@ -201,8 +204,8 @@
       woolies: { name: "Latina Fresh Egg Fettuccine Pasta 375g", url: "https://www.woolworths.com.au/shop/productdetails/22081/latina-fresh-egg-fettuccine-pasta", stockcode: 22081, size: 375, price: 5.8, checked: "2026-10-26" },
     },
     {
-      id: "chips", sec: 2, name: "Light oven chips", short: "Chips", unit: "g", note: "McCain Healthy Choice straight cut. Already cooked in canola, so the spray stays on the schnitzel. A 1 kg bag is about three Standard plates", same: true,
-      coles: { name: "McCain Healthy Choice Potato Chips Straight Cut 1kg", url: "https://www.coles.com.au/product/mccain-healthy-choice-potato-chips-straight-cut-1kg-5442709", size: 1000, price: 6.5, checked: "2026-12-08" },
+      id: "chips", sec: 2, name: "Light oven chips", short: "Chips", unit: "g", note: "Woolworths is McCain Healthy Choice. Coles Elsternwick does not deliver that bag, so Coles Simply straight cut. Both are about 2.5 g fat per 100 g, so the spray stays on the schnitzel. A 1 kg bag is about three Standard plates", same: false,
+      coles: { name: "Coles Simply Straight Cut Chips 1kg", url: "https://www.coles.com.au/product/coles-simply-straight-cut-chips-1kg-6477470", size: 1000, price: 3.15, checked: "2026-12-14" },
       woolies: { name: "McCain Straight Cut Healthy Choice 1kg", url: "https://www.woolworths.com.au/shop/productdetails/16536/mccain-straight-cut-healthy-choice", stockcode: 16536, size: 1000, price: 6.5, checked: "2026-12-08" },
     },
     {
@@ -323,8 +326,8 @@
       woolies: { name: "Gravox Traditional Gravy Mix 425g", url: "https://www.woolworths.com.au/shop/productdetails/38723/gravox-traditional-gravy-mix-traditional", stockcode: 38723, size: 425, price: 5.6, checked: "2026-10-15" },
     },
     {
-      id: "honey", sec: 2, name: "Honey squeeze", unit: "g", note: "The old 1kg Woolworths link is unavailable", same: false,
-      coles: { name: "Coles Simply Pure Honey Squeeze 400g", url: "https://www.coles.com.au/product/coles-simply-pure-honey-squeeze-400g-1809867", size: 400, price: 4.4, checked: "2026-10-15" },
+      id: "honey", sec: 2, name: "Honey squeeze", unit: "g", note: "Coles 250g squeeze. The 400g bottle is not delivered from Elsternwick, and the old 1kg Woolworths link is unavailable", same: false,
+      coles: { name: "Coles 100% Australian Pure Honey Squeeze 250g", url: "https://www.coles.com.au/product/coles-100-australian-pure-honey-squeeze-250g-6928681", size: 250, price: 4, checked: "2026-12-14" },
       woolies: { name: "Woolworths Pure Honey Twist & Squeeze 375g", url: "https://www.woolworths.com.au/shop/productdetails/753976/woolworths-pure-honey-twist-squeeze", stockcode: 753976, size: 375, price: 5.5, checked: "2026-10-15" },
     },
     {

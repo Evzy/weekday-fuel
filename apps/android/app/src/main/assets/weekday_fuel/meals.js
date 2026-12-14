@@ -8,9 +8,9 @@
       id: "toasty", name: "Loaded ham & cheese toasty", slots: ["breakfast"], cuisine: "Aussie", mins: 6, prep: "quick",
       core: "100g shaved ham",
       t: {
-        L: { cost: 4.75, what: "2 wholemeal slices, 1 light cheese slice" },
-        S: { cost: 5.15, what: "2 cheese slices + thin butter outside" },
-        X: { cost: 5.75, what: "Thick sourdough, 2 cheese slices, butter" },
+        L: { cost: 4.69, what: "2 wholemeal slices, 1 light cheese slice" },
+        S: { cost: 5.07, what: "2 cheese slices + thin butter outside" },
+        X: { cost: 5, what: "Thick sourdough, 2 cheese slices, butter" },
       },
       extras: [],
       steps: [
@@ -24,9 +24,9 @@
       id: "eggmuffin", name: "Egg & ham breakfast muffins", slots: ["breakfast"], cuisine: "Café", mins: 7, prep: "quick",
       core: "3 eggs + 50g ham",
       t: {
-        L: { cost: 4.85, what: "1 English muffin, no cheese" },
-        S: { cost: 6.1, what: "2 muffins + 20 g light cheese" },
-        X: { cost: 6.95, what: "2 muffins, 40 g cheese, 5 g butter" },
+        L: { cost: 4.67, what: "1 English muffin, no cheese" },
+        S: { cost: 6.09, what: "2 muffins + 20 g light cheese" },
+        X: { cost: 6.49, what: "2 muffins, 40 g cheese, 5 g butter" },
       },
       extras: [],
       steps: [
@@ -40,9 +40,9 @@
       id: "yogbowl", name: "Greek yoghurt berry bowl", slots: ["breakfast", "snack"], cuisine: "No-cook", mins: 2, prep: "assemble",
       core: "250g high-protein plain Greek yoghurt",
       t: {
-        L: { cost: 3.7, what: "Yoghurt, 100g frozen berries, 7 g honey (1 tsp)" },
-        S: { cost: 4.25, what: "+ 40 g muesli" },
-        X: { cost: 4.75, what: "+ 60 g muesli + 16 g peanut butter (1 tbsp)" },
+        L: { cost: 3.94, what: "Yoghurt, 100g frozen berries, 7 g honey (1 tsp)" },
+        S: { cost: 4.26, what: "+ 40 g muesli" },
+        X: { cost: 4.64, what: "+ 60 g muesli + 16 g peanut butter (1 tbsp)" },
       },
       extras: [],
       steps: [
@@ -55,9 +55,9 @@
       id: "brekwrap", name: "Scrambled egg breakfast wrap", slots: ["breakfast"], cuisine: "Mexican", mins: 6, prep: "quick",
       core: "3 eggs + 50g ham",
       t: {
-        L: { cost: 4.6, what: "1 protein wrap, salsa, spinach" },
-        S: { cost: 5.25, what: "+ 20g light grated cheese" },
-        X: { cost: 6.55, what: "2 wraps, 30g cheese" },
+        L: { cost: 4.83, what: "1 protein wrap, salsa, spinach" },
+        S: { cost: 5.13, what: "+ 20g light grated cheese" },
+        X: { cost: 6.21, what: "2 wraps, 30g cheese" },
       },
       extras: ["Salt and pepper"],
       steps: [
@@ -88,9 +88,9 @@
       id: "burritobowl", name: "Chicken burrito bowl", slots: ["main"], cuisine: "Mexican", mins: 5, prep: "assemble", batch: ["chicken"],
       core: "150g cooked chicken breast (Sunday batch)",
       t: {
-        L: { cost: 6.1, what: "⅓ rice pouch, no cheese" },
-        S: { cost: 7.85, what: "½ pouch + 30g light cheese" },
-        X: { cost: 10.35, what: "¾ pouch, cheese, ½ avocado" },
+        L: { cost: 5.96, what: "⅓ rice pouch, no cheese" },
+        S: { cost: 6.79, what: "½ pouch + 30g light cheese" },
+        X: { cost: 8.61, what: "¾ pouch, cheese, ½ avocado" },
       },
       extras: ["Splash of water", RICE_REST],
       steps: [
@@ -104,9 +104,9 @@
       id: "teriyaki", name: "Teriyaki chicken rice bowl", slots: ["main"], cuisine: "Japanese", mins: 5, prep: "assemble", batch: ["chicken"],
       core: "150g cooked chicken breast (Sunday batch)",
       t: {
-        L: { cost: 5.2, what: "⅓ rice pouch, microwave veg" },
-        S: { cost: 6.52, what: "½ pouch + sesame seeds" },
-        X: { cost: 7.55, what: "¾ pouch + Kewpie drizzle" },
+        L: { cost: 5.07, what: "⅓ rice pouch, microwave veg" },
+        S: { cost: 5.5, what: "½ pouch + sesame seeds" },
+        X: { cost: 6.35, what: "¾ pouch + Kewpie drizzle" },
       },
       extras: [RICE_REST],
       steps: [
@@ -136,9 +136,9 @@
       id: "schnitzel", name: "Chicken schnitzel, chips & peas", slots: ["main"], cuisine: "Pub classic", mins: 5, prep: "cook", remake: "YES-style chicken schnitzel",
       core: "1 crumbed chicken schnitzel",
       t: {
-        L: { cost: 4.23, what: "A few chips, no gravy" },
-        S: { cost: 7.55, what: "Chips, gravy and ham" },
-        X: { cost: 8.2, what: "A big pile of chips, gravy and ham" },
+        L: { cost: 4.15, what: "A few chips, no gravy" },
+        S: { cost: 7.08, what: "Chips, gravy and ham" },
+        X: { cost: 7.56, what: "A big pile of chips, gravy and ham" },
       },
       extras: ["Salt and pepper"],
       steps: [
@@ -147,15 +147,15 @@
         "Spread the frozen chips in one layer on a tray. Bake until golden, turning once, about 20 min (check the pack).",
         "Microwave the peas, covered, for 2–3 min. On Standard and Loaded, warm the ham and whisk the gravy powder with boiling water from the kettle.",
       ],
-      note: "About 20 min start to finish, 5 of them hands-on. The chips are already cooked in canola. A Coles schnitzel is about 150g and less meaty than the Woolworths 175g fillet, so Standard and Loaded add ham. Freeze any schnitzels you won't cook within 2 days.",
+      note: "About 20 min start to finish, 5 of them hands-on. The chips are already cooked in canola. Coles uses the Simply straight-cut bag because Elsternwick does not deliver the McCain Healthy Choice bag. A Coles schnitzel is about 150g and less meaty than the Woolworths 175g fillet, so Standard and Loaded add ham. Freeze any schnitzels you won't cook within 2 days.",
     },
     {
       id: "koreanbeef", name: "Korean beef mince bowl", slots: ["main"], cuisine: "Korean", mins: 10, prep: "quick",
       core: "200g lean beef mince",
       t: {
-        L: { cost: 7.3, what: "⅓ rice pouch, less honey" },
-        S: { cost: 8.45, what: "+ fried egg on top" },
-        X: { cost: 10.25, what: "¾ pouch + fried egg" },
+        L: { cost: 7.1, what: "⅓ rice pouch, less honey" },
+        S: { cost: 8.15, what: "+ fried egg on top" },
+        X: { cost: 8.71, what: "¾ pouch + fried egg" },
       },
       extras: [RICE_REST],
       steps: [
@@ -187,9 +187,9 @@
       id: "redcurry", name: "Thai red curry chicken", slots: ["main"], cuisine: "Thai", mins: 6, prep: "assemble", batch: ["chicken"],
       core: "150g cooked chicken breast (Sunday batch)",
       t: {
-        L: { cost: 5.8, what: "⅓ rice pouch" },
-        S: { cost: 7.06, what: "½ rice pouch" },
-        X: { cost: 8.25, what: "¾ pouch, extra coconut milk" },
+        L: { cost: 5.71, what: "⅓ rice pouch" },
+        S: { cost: 6.08, what: "½ rice pouch" },
+        X: { cost: 7.09, what: "¾ pouch, extra coconut milk" },
       },
       extras: ["Water, the same amount as the coconut milk", RICE_REST],
       steps: [
@@ -204,9 +204,9 @@
       id: "friedrice", name: "No-chop chicken fried rice", slots: ["main"], cuisine: "Chinese", mins: 8, prep: "quick", batch: ["chicken"],
       core: "120g cooked chicken breast + 2 eggs",
       t: {
-        L: { cost: 5.2, what: "⅓ rice pouch, no corn, spray oil" },
-        S: { cost: 6.8, what: "½ pouch + sesame oil" },
-        X: { cost: 7.6, what: "¾ pouch, 2 tsp oil + sesame oil" },
+        L: { cost: 4.89, what: "⅓ rice pouch, no corn, spray oil" },
+        S: { cost: 5.75, what: "½ pouch + sesame oil" },
+        X: { cost: 6.35, what: "¾ pouch, 2 tsp oil + sesame oil" },
       },
       extras: [RICE_REST],
       steps: [

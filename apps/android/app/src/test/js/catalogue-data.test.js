@@ -424,14 +424,14 @@ test("schnitzel is chips and peas, and the mash potato and evaporated milk are r
   assert.equal(chips.woolies.stockcode, 16536);
   assert.equal(chips.woolies.price, 6.5);
   assert.equal(chips.woolies.size, 1000);
-  assert.equal(cat.colesId(chips.coles), "5442709");
-  assert.equal(chips.coles.price, 6.5);
+  assert.equal(cat.colesId(chips.coles), "6477470");
+  assert.equal(chips.coles.price, 3.15);
   assert.ok(cat.RETIRED.woolies["262783"]);
   assert.ok(cat.RETIRED.coles["1206748"]);
   assert.ok(cat.RETIRED.woolies["151917"]);
   assert.ok(cat.RETIRED.coles["3964510"]);
   assert.equal(cat.mealCost("schnitzel", "woolies"), 9.22);
-  assert.equal(cat.mealCost("schnitzel", "coles"), 5.88);
+  assert.equal(cat.mealCost("schnitzel", "coles"), 4.93);
   const s = MC.portion("schnitzel", "S", "woolies");
   assert.equal(s.k, 771);
   assert.equal(s.p, 56.8);
@@ -439,8 +439,8 @@ test("schnitzel is chips and peas, and the mash potato and evaporated milk are r
   assert.equal(x.k, 892);
   assert.equal(x.p, 59.5);
   const colesS = MC.portion("schnitzel", "S", "coles");
-  assert.equal(colesS.k, 815);
-  assert.equal(colesS.p, 45.7);
+  assert.equal(colesS.k, 821);
+  assert.equal(colesS.p, 45.5);
 });
 
 test("schnitzels: Oven Baked 2-pack first, the 190g deli schnitzel when it's out", () => {

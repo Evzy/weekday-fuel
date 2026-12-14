@@ -1017,8 +1017,8 @@ test("storeLine lists unchosen pack candidates in alts, and items without packs 
 
 test("RETIRED is exported with name and url for removed products", () => {
   const { RETIRED } = require("../../main/assets/weekday_fuel/catalogue.js");
-  assert.equal(RETIRED.coles["6284567"].name, "Don Leg Ham Shaved 200g");
-  assert.match(RETIRED.coles["6284567"].url, /6284567$/);
+  assert.equal(RETIRED.coles["1476946"].name, "The Deli Shaved Leg Ham 250g");
+  assert.match(RETIRED.coles["1476946"].url, /1476946$/);
 });
 
 const realCatalogue = require("../../main/assets/weekday_fuel/catalogue.js");
